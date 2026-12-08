@@ -1,0 +1,319 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>AVIATOR RONDOM BOT</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #071426;
+  color: white;
+  min-height: 100vh;
+}
+
+.container {
+  width: 92%;
+  max-width: 440px;
+  margin: 40px auto;
+}
+
+.logo {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.logo h1 {
+  color: #f4bd45;
+  font-size: 27px;
+}
+
+.logo p {
+  color: #aab7c8;
+  margin-top: 8px;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.panel {
+  background: #10243d;
+  border: 1px solid #263e5c;
+  border-radius: 15px;
+  padding: 25px 20px;
+  margin-bottom: 18px;
+}
+
+h2 {
+  text-align: center;
+  color: #f4bd45;
+  margin-bottom: 15px;
+}
+
+.description {
+  color: #b8c6d8;
+  font-size: 14px;
+  text-align: center;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  border-radius: 9px;
+  border: 1px solid #38516f;
+  background: #071426;
+  color: white;
+  font-size: 16px;
+  outline: none;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: #f4bd45;
+  color: #071426;
+  font-size: 15px;
+  font-weight: bold;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+.secondary {
+  background: #193653;
+  color: white;
+  border: 1px solid #45617e;
+}
+
+.hidden {
+  display: none;
+}
+
+.message {
+  text-align: center;
+  color: #ff8585;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.gold {
+  color: #f4bd45;
+}
+
+.result {
+  background: #071426;
+  border: 1px solid #38516f;
+  padding: 25px 10px;
+  text-align: center;
+  border-radius: 12px;
+  margin: 20px 0;
+}
+
+.multiplier {
+  color: #f4bd45;
+  font-size: 42px;
+  font-weight: bold;
+  margin: 12px 0;
+}
+
+.history {
+  margin-top: 15px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.history-item {
+  background: #071426;
+  padding: 12px;
+  border-radius: 7px;
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.notice {
+  font-size: 11px;
+  color: #9aabc0;
+  text-align: center;
+  line-height: 1.6;
+  margin-top: 18px;
+}
+
+footer {
+  text-align: center;
+  color: #788ba2;
+  font-size: 11px;
+  margin: 25px 0;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <div class="logo">
+    <h1>✈ AVIATOR RONDOM BOT</h1>
+    <p>RANDOM SIMULATOR</p>
+  </div>
+
+  <section class="panel" id="access">
+    <h2>Área de acesso</h2>
+    <p class="description">
+      Bem-vindo ao AVIATOR RONDOM BOT.
+      Introduza o seu código para continuar.
+    </p>
+
+    <input type="password" id="accessCode"
+      placeholder="Introduza o código de acesso">
+
+    <button onclick="checkCode()">ENTRAR</button>
+    <p class="message" id="accessMessage"></p>
+  </section>
+
+  <section class="panel hidden" id="registration">
+    <h2>Bem-vindo!</h2>
+    <p class="description">
+      Consulte a plataforma parceira através do botão abaixo.
+    </p>
+
+    <button onclick="openRegistration()">
+      IR PARA ELEPHANTBET
+    </button>
+
+    <p class="description" style="margin-top:18px">
+      Depois de consultar as informações, pode continuar.
+    </p>
+
+    <button class="secondary" onclick="enterSimulator()">
+      CONTINUAR
+    </button>
+
+    <p class="notice">
+      O sistema não verifica automaticamente se houve registo.
+    </p>
+  </section>
+
+  <section class="panel hidden" id="simulator">
+    <h2>Painel de simulação</h2>
+
+    <p class="description">
+      Gere valores e horários aleatórios para fins demonstrativos.
+    </p>
+
+    <div class="result">
+      <p style="color:#aab7c8">MULTIPLICADOR SIMULADO</p>
+      <div class="multiplier" id="multiplier">--.--x</div>
+      <p id="generatedTime" class="gold">
+        Aguardando simulação
+      </p>
+    </div>
+
+    <button onclick="generateResult()">
+      GERAR SIMULAÇÃO
+    </button>
+
+    <h3 style="margin-top:25px;color:#f4bd45">
+      Histórico de simulações
+    </h3>
+
+    <div class="history" id="history">
+      <p class="description">Ainda não existem simulações.</p>
+    </div>
+
+    <button class="secondary" onclick="logout()">SAIR</button>
+
+    <p class="notice">
+      Os valores são aleatórios e não representam previsões
+      ou resultados reais do Aviator.
+    </p>
+  </section>
+
+  <footer>AVIATOR RONDOM BOT © 2026</footer>
+</div>
+
+<script>
+const ACCESS_CODE = "AVIATOR2026";
+const REGISTRATION_LINK = "COLOCA_AQUI_O_TEU_LINK";
+
+function checkCode() {
+  const code = document.getElementById("accessCode").value;
+
+  if (code === ACCESS_CODE) {
+    document.getElementById("access").classList.add("hidden");
+    document.getElementById("registration").classList.remove("hidden");
+  } else {
+    document.getElementById("accessMessage").textContent =
+      "Código incorreto. Tente novamente.";
+  }
+}
+
+function openRegistration() {
+  if (REGISTRATION_LINK.startsWith("https://")) {
+    window.open(REGISTRATION_LINK, "_blank");
+  } else {
+    alert("O link da plataforma ainda não foi configurado.");
+  }
+}
+
+function enterSimulator() {
+  document.getElementById("registration").classList.add("hidden");
+  document.getElementById("simulator").classList.remove("hidden");
+}
+
+function generateResult() {
+  const multiplier = (Math.random() * 9.99 + 1).toFixed(2);
+  const time = new Date().toLocaleTimeString("pt-MZ");
+
+  document.getElementById("multiplier").textContent =
+    multiplier + "x";
+
+  document.getElementById("generatedTime").textContent =
+    "Simulação gerada às " + time;
+
+  const history = document.getElementById("history");
+
+  if (history.querySelector(".description")) {
+    history.innerHTML = "";
+  }
+
+  const item = document.createElement("div");
+  item.className = "history-item";
+
+  const timeElement = document.createElement("span");
+  timeElement.textContent = time;
+
+  const valueElement = document.createElement("strong");
+  valueElement.className = "gold";
+  valueElement.textContent = multiplier + "x";
+
+  item.appendChild(timeElement);
+  item.appendChild(valueElement);
+  history.prepend(item);
+}
+
+function logout() {
+  document.getElementById("simulator").classList.add("hidden");
+  document.getElementById("access").classList.remove("hidden");
+  document.getElementById("accessCode").value = "";
+  document.getElementById("multiplier").textContent = "--.--x";
+  document.getElementById("generatedTime").textContent =
+    "Aguardando simulação";
+}
+</script>
+</body>
+  </html>
+  
