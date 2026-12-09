@@ -525,6 +525,28 @@ message("registerMessage","Conta criada. Confirma o teu email, se solicitado, e 
 }
 };
 
+/* RECUPERAR PALAVRA-PASSE */
+$("forgotPassword").onclick = async () => {
+const email = $("loginEmail").value.trim();
+
+if(!email){
+message("forgotMessage","Primeiro escreve o teu email no campo Email.");
+return;
+}
+
+message("forgotMessage","A enviar link de recuperação...");
+
+const {error} = await db.auth.resetPasswordForEmail(email,{
+redirectTo:window.location.origin
+});
+
+if(error){
+message("forgotMessage",error.message);
+return;
+}
+
+message("forgotMessage","Se o email estiver registado, receberás um link para criar uma nova palavra-passe. Verifica também o spam.");
+};
 $("loginBtn").onclick = async () => {
 message("loginMessage","A iniciar sessão...");
 
