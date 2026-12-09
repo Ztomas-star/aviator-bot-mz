@@ -6,206 +6,342 @@
 <title>AVIATOR RONDOM BOT</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#07111f;--panel:#101f32;--gold:#f5bd45;--text:#f5f7fb;--muted:#aab7c8;--green:#20c77a;--red:#ed5b68}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
-header{padding:22px 15px;text-align:center;background:#0b192b;border-bottom:1px solid #26364b}
-.logo{font-size:25px;font-weight:900;color:var(--gold)}
-header p{margin:7px 0 0;color:var(--muted);font-size:13px}
-main{max-width:720px;margin:22px auto;padding:0 14px}
-.card{background:var(--panel);border:1px solid #26364b;border-radius:15px;padding:18px;margin-bottom:17px}
-h2{font-size:19px;margin:0 0 14px}
+body{margin:0;background:#07111f;color:#fff;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px 12px;background:#0b192b;border-bottom:1px solid #304157}
+.logo{font-size:25px;font-weight:900;color:#f5bd45}
+header p{color:#aab7c8;font-size:13px}
+main{max-width:600px;margin:25px auto;padding:0 14px}
+.card{background:#101f32;border:1px solid #304157;border-radius:15px;padding:20px;margin-bottom:18px}
+h2{font-size:20px;margin-top:0}
 p{line-height:1.5}
-.muted{color:var(--muted);font-size:13px}
-button{border:0;border-radius:9px;padding:13px 16px;font-weight:bold;cursor:pointer}
-.primary{background:var(--gold);color:#171717}
+.muted{color:#aab7c8;font-size:13px}
+input{width:100%;padding:14px;margin:8px 0 15px;background:#081525;color:white;border:1px solid #40536c;border-radius:8px;font-size:16px}
+label{font-size:13px;color:#aab7c8}
+button{width:100%;padding:14px;border:0;border-radius:9px;font-weight:bold;font-size:14px;margin-top:8px;cursor:pointer}
+.primary{background:#f5bd45;color:#171717}
 .secondary{background:#26364b;color:white}
-.green{background:var(--green);color:#062516}
-.red{background:var(--red);color:white}
-button:disabled{opacity:.5}
-input{width:100%;padding:13px;margin:7px 0 13px;border-radius:8px;border:1px solid #40536c;background:#081525;color:white;font-size:15px}
-label{font-size:13px;color:var(--muted)}
-a{color:var(--gold);font-weight:bold}
-.multiplier{font-size:54px;text-align:center;color:var(--gold);font-weight:900;padding:25px 0}
-.actions{display:flex;gap:9px;flex-wrap:wrap}
-.actions button{flex:1}
-.history{display:flex;flex-wrap:wrap;gap:8px}
-.pill{background:#26364b;padding:8px 12px;border-radius:20px}
-.notice{border-left:3px solid var(--gold);padding:10px 12px;background:#18283b;color:var(--muted);font-size:13px}
+.green{background:#20c77a;color:#062516}
+.red{background:#ed5b68;color:white}
 .hidden{display:none!important}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:10px 6px;border-bottom:1px solid #304157}
-th{color:var(--gold)}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-#message,#adminMessage,#requestMessage{font-size:13px;margin-top:10px;color:var(--gold)}
-@media(max-width:430px){.multiplier{font-size:43px}}
+.notice{background:#18283b;border-left:3px solid #f5bd45;padding:12px;color:#aab7c8;font-size:13px}
+#msg{color:#f5bd45;font-size:13px;margin-top:12px}
+footer{text-align:center;color:#aab7c8;font-size:12px;padding:20px}
+.multiplier{text-align:center;font-size:50px;color:#f5bd45;font-weight:bold;padding:20px}
+.history{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:#26364b;padding:8px 12px;border-radius:20px}
+a{color:#f5bd45}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">AVIATOR RONDOM BOT</div>
-<p>Simulador demonstrativo • Versão online</p>
+<p>Área de acesso • Simulador demonstrativo</p>
 </header>
+
 <main>
-<section class="card">
-<h2>🎮 Simulador</h2>
-<p class="muted">Resultados aleatórios apenas para demonstração.</p>
-<div class="multiplier" id="result">1.00x</div>
-<div class="actions">
-<button class="primary" id="generate">GERAR RESULTADO</button>
-<button class="secondary" id="clear">LIMPAR HISTÓRICO</button>
-</div>
-<h3>Histórico desta sessão</h3>
-<div class="history" id="history">
-<span class="muted">Ainda sem resultados.</span>
-</div>
-</section>
 
-<section class="card">
-<h2>🤝 Plataforma parceira</h2>
-<p>Conhece a nossa plataforma parceira:</p>
-<p>
-<a href="https://record.elephantbet.com/_FVpRNKuNewgWqcfzuvZcQGNd7ZgqdRLk/1/" target="_blank">
-REGISTAR NA ELEPHANTBET
-</a>
-</p>
-<p class="muted">Não é necessário fazer depósitos para utilizar este simulador.</p>
+<section class="card" id="gate">
+<h2>🔐 Código de acesso</h2>
+<p class="muted">Introduz o código para continuar.</p>
+<label for="accessCode">Código</label>
+<input id="accessCode" type="password" placeholder="Introduz o código">
+<button class="primary" id="enterCode">CONTINUAR</button>
+<div id="msg"></div>
 </section>
+<section class="card hidden" id="account">
+<h2>👤 Criar conta ou entrar</h2>
 
-<section class="card">
-<h2>📩 Pedido de acesso / contacto</h2>
-<p class="muted">Preenche o teu nome e email. Nunca coloques PIN ou palavra-passe.</p>
-<form id="requestForm">
-<label for="fullName">Nome</label>
-<input id="fullName" maxlength="100" required placeholder="O teu nome">
-<label for="email">Email</label>
-<input id="email" type="email" maxlength="254" required placeholder="O teu email">
-<button class="primary" type="submit" id="sendRequest">ENVIAR PEDIDO</button>
-</form>
-<div id="requestMessage"></div>
-</section>
-<section class="card">
-<h2>🔐 Área do administrador</h2>
+<div id="signupArea">
+<p class="muted">Cria a tua conta para solicitar acesso ao simulador.</p>
+
+<label>Nome completo</label>
+<input id="name" type="text" maxlength="100" placeholder="O teu nome">
+
+<label>Email</label>
+<input id="email" type="email" placeholder="O teu email">
+
+<label>Criar palavra-passe</label>
+<input id="password" type="password" minlength="8" placeholder="Mínimo de 8 caracteres">
+
+<button class="primary" id="signup">CRIAR CONTA</button>
+</div>
 
 <div id="loginArea">
-<p class="muted">Entra com a tua conta de administrador.</p>
+<p class="muted">Já tens conta? Entra aqui.</p>
 
-<form id="loginForm">
-<label for="adminEmail">Email do administrador</label>
-<input id="adminEmail" type="email" required placeholder="Email">
+<label>Email</label>
+<input id="loginEmail" type="email" placeholder="O teu email">
 
-<label for="adminPassword">Palavra-passe</label>
-<input id="adminPassword" type="password" required placeholder="Palavra-passe">
+<label>Palavra-passe</label>
+<input id="loginPassword" type="password" placeholder="A tua palavra-passe">
 
-<button class="primary" type="submit" id="loginButton">
-ENTRAR NO PAINEL
-</button>
-</form>
+<button class="secondary" id="login">ENTRAR NA CONTA</button>
 </div>
 
-<div id="adminArea" class="hidden">
-<p class="muted">Sessão de administrador iniciada.</p>
+<div id="accountMessage"></div>
+</section>
 
-<div class="actions">
-<button class="secondary" id="refreshRequests">ATUALIZAR PEDIDOS</button>
-<button class="red" id="logoutButton">SAIR</button>
-</div>
+<section class="card hidden" id="waiting">
+<h2>⏳ Pedido em análise</h2>
+<p>O teu pedido está a aguardar a aprovação do administrador.</p>
+<p id="requestStatus" class="muted">Estado: pendente</p>
+<button class="secondary" id="checkStatus">VERIFICAR ESTADO</button>
+<button class="red" id="signOut">SAIR DA CONTA</button>
+</section>
+<section class="card hidden" id="simulator">
+<h2>🎮 Simulador Aviator</h2>
+<p class="muted">Resultados aleatórios para demonstração. Não são previsões.</p>
 
+<div class="multiplier" id="result">1.00x</div>
+
+<button class="primary" id="generate">GERAR RESULTADO</button>
+<button class="secondary" id="clearHistory">LIMPAR HISTÓRICO</button>
+
+<h3>Histórico</h3>
+<div class="history" id="history">Sem resultados.</div>
+
+<p class="muted">
+<a href="https://record.elephantbet.com/_FVpRNKuNewgWqcfzuvZcQGNd7ZgqdRLk/1/" target="_blank">Visitar ElephantBet</a>
+</p>
+<button class="red" id="logout">SAIR DO SIMULADOR</button>
+</section>
+
+<section class="card hidden" id="adminPanel">
+<h2>🛡️ Painel do administrador</h2>
+<p class="muted">Gestão dos pedidos de acesso.</p>
+<button class="secondary" id="refresh">ATUALIZAR PEDIDOS</button>
 <div id="adminMessage"></div>
-
-<div style="overflow-x:auto;margin-top:14px">
-<table>
-<thead>
-<tr>
-<th>Nome / Email</th>
-<th>Estado</th>
-<th>Acções</th>
-</tr>
-</thead>
-<tbody id="requestRows">
-<tr><td colspan="3">Sem pedidos carregados.</td></tr>
-</tbody>
-</table>
-</div>
-</div>
-
-<div id="message"></div>
+<div id="requests"></div>
+<button class="red" id="adminLogout">SAIR DO PAINEL</button>
 </section>
 
-<section class="notice">
-<strong>NOTA IMPORTANTE:</strong>
-Este simulador gera números aleatórios. Não prevê resultados reais do Aviator nem garante ganhos.
-Joga com responsabilidade. Proibido a menores de 18 anos.
+<section class="card" id="adminLogin">
+<h2>🔑 Acesso administrativo</h2>
+<p class="muted">Área reservada ao administrador.</p>
+<label>Email do administrador</label>
+<input id="adminEmail" type="email" placeholder="Email">
+<label>Palavra-passe</label>
+<input id="adminPassword" type="password" placeholder="Palavra-passe">
+<button class="secondary" id="adminEnter">ENTRAR COMO ADMINISTRADOR</button>
+<div id="adminLoginMessage"></div>
 </section>
+
+<div class="notice">
+<strong>Responsabilidade:</strong> Proibido a menores de 18 anos. O simulador utiliza números aleatórios e não prevê resultados reais nem garante ganhos.
+</div>
 
 </main>
-
 <footer>AVIATOR RONDOM BOT • Projeto demonstrativo</footer>
 <script>
 const SUPABASE_URL="https://lpxdnarqdiccqeaomzlm.supabase.co";
 const SUPABASE_KEY="sb_publishable_kmiFjhuVeabFNrmpmCwkeg_rYgV_jiF";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-let currentAdmin=null;
 
-function message(id,text,error=false){
+let currentUser=null;
+let isAdmin=false;
+
+function show(id,text,error=false){
 $(id).textContent=text;
 $(id).style.color=error?"#ed5b68":"#f5bd45";
 }
+
+function hideAll(){
+["gate","account","waiting","simulator","adminPanel"].forEach(id=>{
+$(id).classList.add("hidden");
+});
+}
+
+function showAccount(){
+hideAll();
+$("account").classList.remove("hidden");
+}
+
+/* CÓDIGO DE ENTRADA */
+$("enterCode").addEventListener("click",async()=>{
+if($("accessCode").value.trim()!=="AVIATOR2026"){
+show("msg","Código incorreto. Tenta novamente.",true);
+return;
+}
+show("msg","Código aceite!");
+showAccount();
+await restoreSession();
+});
+
+/* CRIAR PEDIDO */
+async function createRequest(user){
+const {data:existing,error:readError}=await db
+.from("access_requests")
+.select("id,status")
+.eq("user_id",user.id)
+.maybeSingle();
+
+if(readError)throw readError;
+if(existing)return existing;
+
+const full_name=$("name").value.trim() ||
+user.user_metadata?.full_name ||
+"Utilizador";
+
+const {data,error}=await db
+.from("access_requests")
+.insert([{user_id:user.id,full_name,email:user.email}])
+.select("id,status")
+.single();
+
+if(error)throw error;
+return data;
+}
+
+/* VERIFICAR APROVAÇÃO */
+async function checkAccess(user){
+currentUser=user;
+
+const {data,error}=await db
+.from("access_requests")
+.select("id,status")
+.eq("user_id",user.id)
+.maybeSingle();
+
+if(error){
+show("accountMessage","Erro ao consultar o pedido.",true);
+return;
+}
+
+if(!data){
+hideAll();
+$("account").classList.remove("hidden");
+show("accountMessage","Ainda não existe pedido de acesso. Entra novamente ou cria a tua conta.");
+return;
+}
+
+hideAll();
+
+if(data.status==="approved"){
+$("simulator").classList.remove("hidden");
+}else{
+$("waiting").classList.remove("hidden");
+$("requestStatus").textContent="Estado: "+data.status;
+}
+}
+
+/* REGISTAR */
+$("signup").addEventListener("click",async()=>{
+const name=$("name").value.trim();
+const email=$("email").value.trim();
+const password=$("password").value;
+
+if(name.length<2){
+show("accountMessage","Introduz o teu nome completo.",true);
+return;
+}
+if(password.length<8){
+show("accountMessage","A palavra-passe deve ter pelo menos 8 caracteres.",true);
+return;
+}
+
+show("accountMessage","A criar a tua conta...");
+
+const {data,error}=await db.auth.signUp({
+email,
+password,
+options:{data:{full_name:name}}
+});
+
+if(error){
+show("accountMessage",error.message,true);
+return;
+}
+
+if(data.session){
+try{
+const request=await createRequest(data.user);
+show("accountMessage","Conta criada. Pedido enviado.");
+await checkAccess(data.user);
+}catch(error){
+show("accountMessage","Conta criada, mas não foi possível criar o pedido. Entra novamente para tentar.",true);
+}
+}else{
+show("accountMessage","Conta criada. Confirma o email recebido e depois entra na tua conta para enviar o pedido.");
+}
+});
+
+/* ENTRAR COMO UTILIZADOR */
+$("login").addEventListener("click",async()=>{
+show("accountMessage","A iniciar sessão...");
+
+const {data,error}=await db.auth.signInWithPassword({
+email:$("loginEmail").value.trim(),
+password:$("loginPassword").value
+});
+
+if(error){
+show("accountMessage",error.message,true);
+return;
+}
+
+try{
+const request=await createRequest(data.user);
+await checkAccess(data.user);
+}catch(error){
+show("accountMessage","Não foi possível consultar ou criar o pedido. Verifica a ligação.",true);
+}
+});
+
+/* ATUALIZAR ESTADO */
+$("checkStatus").addEventListener("click",async()=>{
+if(currentUser)await checkAccess(currentUser);
+});
+
+/* SAIR DA CONTA */
+async function userLogout(){
+await db.auth.signOut();
+currentUser=null;
+isAdmin=false;
+hideAll();
+$("gate").classList.remove("hidden");
+$("accessCode").value="";
+$("accountMessage").textContent="";
+}
+$("signOut").addEventListener("click",userLogout);
+$("logout").addEventListener("click",userLogout);
 
 /* SIMULADOR */
 $("generate").addEventListener("click",()=>{
 const value=(1+Math.random()*9).toFixed(2);
 $("result").textContent=value+"x";
+
+const history=$("history");
+if(history.textContent==="Sem resultados.")history.textContent="";
+
 const item=document.createElement("span");
 item.className="pill";
 item.textContent=value+"x";
-const history=$("history");
-if(history.querySelector(".muted"))history.innerHTML="";
 history.prepend(item);
+
 while(history.children.length>12)history.lastElementChild.remove();
 });
 
-$("clear").addEventListener("click",()=>{
+$("clearHistory").addEventListener("click",()=>{
 $("result").textContent="1.00x";
-$("history").innerHTML='<span class="muted">Ainda sem resultados.</span>';
-});
-
-/* PEDIDOS */
-$("requestForm").addEventListener("submit",async event=>{
-event.preventDefault();
-const button=$("sendRequest");
-button.disabled=true;
-message("requestMessage","A enviar pedido...");
-
-const full_name=$("fullName").value.trim();
-const email=$("email").value.trim();
-
-try{
-const {error}=await db.from("access_requests").insert([{full_name,email}]);
-if(error)throw error;
-message("requestMessage","Pedido enviado com sucesso!");
-$("requestForm").reset();
-}catch(error){
-message("requestMessage","Não foi possível enviar. Verifica a ligação e tenta novamente.",true);
-}finally{
-button.disabled=false;
-}
+$("history").textContent="Sem resultados.";
 });
 
 /* ENTRADA DO ADMINISTRADOR */
-$("loginForm").addEventListener("submit",async event=>{
-event.preventDefault();
-const button=$("loginButton");
-button.disabled=true;
-message("message","A verificar a conta...");
+$("adminEnter").addEventListener("click",async()=>{
+show("adminLoginMessage","A verificar administrador...");
 
-try{
-const email=$("adminEmail").value.trim();
-const password=$("adminPassword").value;
+const {data,error}=await db.auth.signInWithPassword({
+email:$("adminEmail").value.trim(),
+password:$("adminPassword").value
+});
 
-const {data,error}=await db.auth.signInWithPassword({email,password});
-if(error)throw error;
+if(error){
+show("adminLoginMessage","Email ou palavra-passe inválidos.",true);
+return;
+}
 
 const user=data.user;
 
@@ -217,82 +353,69 @@ const {data:admin,error:adminError}=await db
 
 if(adminError||!admin){
 await db.auth.signOut();
-throw new Error("Esta conta não está autorizada como administradora.");
-}
-
-currentAdmin=user;
-$("loginArea").classList.add("hidden");
-$("adminArea").classList.remove("hidden");
-$("adminPassword").value="";
-message("message","");
-await loadRequests();
-
-}catch(error){
-message("message",error.message||"Falha no início de sessão.",true);
-}finally{
-button.disabled=false;
-}
-});
-
-/* CARREGAR PEDIDOS */
-async function loadRequests(){
-if(!currentAdmin)return;
-message("adminMessage","A carregar pedidos...");
-
-const {data,error}=await db
-.from("access_requests")
-.select("id,full_name,email,status,created_at")
-.order("created_at",{ascending:false});
-
-if(error){
-message("adminMessage","Erro ao carregar pedidos. Verifica as permissões.",true);
+show("adminLoginMessage","Esta conta não tem autorização de administrador.",true);
 return;
 }
 
-const tbody=$("requestRows");
-tbody.innerHTML="";
+currentUser=user;
+isAdmin=true;
+hideAll();
+$("adminPanel").classList.remove("hidden");
+await loadRequests();
+});
 
-if(!data||data.length===0){
-tbody.innerHTML='<tr><td colspan="3">Ainda não existem pedidos.</td></tr>';
+/* LISTA DE PEDIDOS */
+async function loadRequests(){
+if(!isAdmin)return;
+
+show("adminMessage","A carregar pedidos...");
+
+const {data,error}=await db
+.from("access_requests")
+.select("id,full_name,email,status")
+.order("created_at",{ascending:false});
+
+if(error){
+show("adminMessage","Erro ao carregar pedidos.",true);
+return;
+}
+
+const area=$("requests");
+area.innerHTML="";
+
+if(!data.length){
+area.textContent="Ainda não existem pedidos.";
 }else{
 data.forEach(request=>{
-const tr=document.createElement("tr");
+const card=document.createElement("div");
+card.className="card";
 
-const person=document.createElement("td");
-person.textContent=request.full_name+" — "+request.email;
+const title=document.createElement("p");
+title.textContent=request.full_name+" — "+request.email;
 
-const status=document.createElement("td");
-status.textContent=request.status;
-
-const actions=document.createElement("td");
+const status=document.createElement("p");
+status.textContent="Estado: "+request.status;
 
 const approve=document.createElement("button");
 approve.className="green";
-approve.textContent="Aprovar";
-approve.style.padding="7px";
-approve.style.margin="2px";
+approve.textContent="APROVAR";
 approve.addEventListener("click",()=>updateRequest(request.id,"approved"));
 
 const reject=document.createElement("button");
 reject.className="red";
-reject.textContent="Rejeitar";
-reject.style.padding="7px";
-reject.style.margin="2px";
+reject.textContent="REJEITAR";
 reject.addEventListener("click",()=>updateRequest(request.id,"rejected"));
 
-actions.append(approve,reject);
-tr.append(person,status,actions);
-tbody.appendChild(tr);
+card.append(title,status,approve,reject);
+area.appendChild(card);
 });
 }
 
-message("adminMessage",data.length+" pedido(s) encontrado(s).");
+show("adminMessage",data.length+" pedido(s) encontrado(s).");
 }
 
-/* APROVAR OU REJEITAR */
 async function updateRequest(id,status){
-if(!currentAdmin)return;
-message("adminMessage","A atualizar pedido...");
+if(!isAdmin)return;
 
 const {error}=await db
 .from("access_requests")
@@ -300,46 +423,25 @@ const {error}=await db
 .eq("id",id);
 
 if(error){
-message("adminMessage","Não foi possível atualizar o pedido.",true);
+show("adminMessage","Erro ao atualizar pedido.",true);
 return;
 }
 
 await loadRequests();
 }
 
-$("refreshRequests").addEventListener("click",loadRequests);
+$("refresh").addEventListener("click",loadRequests);
 
-/* SAIR */
-$("logoutButton").addEventListener("click",async()=>{
-await db.auth.signOut();
-currentAdmin=null;
-$("adminArea").classList.add("hidden");
-$("loginArea").classList.remove("hidden");
-message("message","Sessão terminada.");
-});
+/* SAIR DO PAINEL */
+$("adminLogout").addEventListener("click",userLogout);
 
-/* VERIFICAR SESSÃO */
-(async()=>{
+/* RESTAURAR SESSÃO */
+async function restoreSession(){
 const {data}=await db.auth.getSession();
-if(!data.session)return;
-
-const user=data.session.user;
-
-const {data:admin}=await db
-.from("admin_users")
-.select("user_id")
-.eq("user_id",user.id)
-.maybeSingle();
-
-if(admin){
-currentAdmin=user;
-$("loginArea").classList.add("hidden");
-$("adminArea").classList.remove("hidden");
-await loadRequests();
-}else{
-await db.auth.signOut();
+if(data.session){
+await checkAccess(data.session.user);
 }
-})();
+}
 </script>
 </body>
 </html>
