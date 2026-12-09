@@ -2,74 +2,223 @@
 <html lang="pt">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071b49">
 <title>AVIATOR RONDOM BOT</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
+:root{
+--blue:#071b49;
+--blue2:#102b63;
+--gold:#f5bd45;
+--bg:#f3f6fc;
+--white:#fff;
+--text:#17233d;
+--muted:#71809a;
+--red:#c83d50;
+--green:#16804c;
+}
+
 *{box-sizing:border-box}
-body{margin:0;background:#07111f;color:#fff;font-family:Arial,sans-serif}
-header{text-align:center;padding:25px 12px;background:#0b192b;border-bottom:1px solid #304157}
-.logo{font-size:25px;font-weight:900;color:#f5bd45}
-header p{color:#aab7c8;font-size:13px}
-main{max-width:600px;margin:25px auto;padding:0 14px}
-.card{background:#101f32;border:1px solid #304157;border-radius:15px;padding:20px;margin-bottom:18px}
-h2{font-size:20px;margin-top:0}
-p{line-height:1.5}
-.muted{color:#aab7c8;font-size:13px}
-input{width:100%;padding:14px;margin:8px 0 15px;background:#081525;color:white;border:1px solid #40536c;border-radius:8px;font-size:16px}
-label{font-size:13px;color:#aab7c8}
-button{width:100%;padding:14px;border:0;border-radius:9px;font-weight:bold;font-size:14px;margin-top:8px;cursor:pointer}
-.primary{background:#f5bd45;color:#171717}
-.secondary{background:#26364b;color:white}
-.green{background:#20c77a;color:#062516}
-.red{background:#ed5b68;color:white}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(160deg,#071b49 0,#102b63 230px,#f3f6fc 230px);
+color:var(--text);
+min-height:100vh;
+}
+
+header{
+text-align:center;
+padding:30px 15px 25px;
+color:white;
+}
+
+.brand{
+font-size:24px;
+font-weight:900;
+letter-spacing:1px;
+cursor:pointer;
+}
+
+.brand span{color:var(--gold)}
+
+header p{
+font-size:13px;
+color:#dbe5f7;
+}
+
+main{
+width:min(100% - 28px,460px);
+margin:12px auto 30px;
+}
+
+.panel{
+background:white;
+border-radius:18px;
+padding:23px 19px;
+margin-bottom:17px;
+box-shadow:0 12px 35px #06183b20;
+}
+
 .hidden{display:none!important}
-.notice{background:#18283b;border-left:3px solid #f5bd45;padding:12px;color:#aab7c8;font-size:13px}
-#msg{color:#f5bd45;font-size:13px;margin-top:12px}
-footer{text-align:center;color:#aab7c8;font-size:12px;padding:20px}
-.multiplier{text-align:center;font-size:50px;color:#f5bd45;font-weight:bold;padding:20px}
-.history{display:flex;gap:8px;flex-wrap:wrap}
-.pill{background:#26364b;padding:8px 12px;border-radius:20px}
-a{color:#f5bd45}
+
+h2{
+color:var(--blue);
+font-size:21px;
+margin:0 0 8px;
+}
+
+h3{color:var(--blue)}
+
+.muted{
+color:var(--muted);
+font-size:14px;
+line-height:1.5;
+}
+
+label{
+display:block;
+font-size:13px;
+font-weight:bold;
+margin:15px 0 7px;
+}
+
+input{
+width:100%;
+padding:14px;
+border:1px solid #d8dfeb;
+border-radius:10px;
+font-size:16px;
+background:#fbfcff;
+}
+
+button{
+width:100%;
+padding:14px;
+border:0;
+border-radius:10px;
+margin-top:12px;
+font-weight:bold;
+font-size:14px;
+cursor:pointer;
+}
+
+.primary{
+background:var(--gold);
+color:#17233d;
+}
+
+.secondary{
+background:#eaf0fb;
+color:var(--blue);
+}
+
+.danger{
+background:#fff0f1;
+color:var(--red);
+}
+
+.success{
+background:#e9f7ef;
+color:var(--green);
+}
+
+.linkbtn{
+background:transparent;
+color:#174b9b;
+}
+
+.message{
+font-size:13px;
+line-height:1.5;
+margin-top:12px;
+overflow-wrap:anywhere;
+}
+
+.divider{
+height:1px;
+background:#e8edf5;
+margin:20px 0;
+}
+
+.partner{
+border:1px solid #e3e9f2;
+padding:15px;
+border-radius:12px;
+margin-top:14px;
+}
+
+.partner a{
+color:#174b9b;
+font-weight:bold;
+}
+
+.notice{
+font-size:12px;
+line-height:1.6;
+text-align:center;
+color:var(--muted);
+padding:12px;
+}
+
+footer{
+text-align:center;
+color:#dbe5f7;
+font-size:12px;
+padding:15px;
+}
+
+.multiplier{
+font-size:48px;
+font-weight:900;
+text-align:center;
+padding:20px;
+color:var(--blue);
+}
+
+.history{
+display:flex;
+flex-wrap:wrap;
+gap:8px;
+}
+
+.pill{
+background:#edf2fb;
+padding:8px 12px;
+border-radius:20px;
+font-weight:bold;
+font-size:13px;
+}
+
+.request{
+border:1px solid #e3e9f2;
+padding:14px;
+border-radius:12px;
+margin-top:12px;
+overflow-wrap:anywhere;
+}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">AVIATOR RONDOM BOT</div>
-<p>Área de acesso • Simulador demonstrativo</p>
+<div class="brand" id="brand">
+AVIATOR <span>RONDOM BOT</span>
+</div>
+<p>TECNOLOGIA • SIMULAÇÃO • INFORMAÇÃO</p>
 </header>
 
 <main>
 
-<section class="card" id="gate">
-<h2>🔐 Código de acesso</h2>
-<p class="muted">Introduz o código para continuar.</p>
-<label for="accessCode">Código</label>
-<input id="accessCode" type="password" placeholder="Introduz o código">
-<button class="primary" id="enterCode">CONTINUAR</button>
-<div id="msg"></div>
-</section>
-<section class="card hidden" id="account">
-<h2>👤 Criar conta ou entrar</h2>
-
-<div id="signupArea">
-<p class="muted">Cria a tua conta para solicitar acesso ao simulador.</p>
-
-<label>Nome completo</label>
-<input id="name" type="text" maxlength="100" placeholder="O teu nome">
-
-<label>Email</label>
-<input id="email" type="email" placeholder="O teu email">
-
-<label>Criar palavra-passe</label>
-<input id="password" type="password" minlength="8" placeholder="Mínimo de 8 caracteres">
-
-<button class="primary" id="signup">CRIAR CONTA</button>
-</div>
-
-<div id="loginArea">
-<p class="muted">Já tens conta? Entra aqui.</p>
+<!-- INÍCIO DE SESSÃO -->
+<section class="panel" id="loginPanel">
+<h2>Bem-vindo de volta!</h2>
+<p class="muted">Inicia sessão para continuares.</p>
 
 <label>Email</label>
 <input id="loginEmail" type="email" placeholder="O teu email">
@@ -77,426 +226,735 @@ a{color:#f5bd45}
 <label>Palavra-passe</label>
 <input id="loginPassword" type="password" placeholder="A tua palavra-passe">
 
-<button class="secondary" id="login">ENTRAR NA CONTA</button>
+<button class="primary" id="loginBtn">
+INICIAR SESSÃO
+</button>
+
+<div class="message" id="loginMessage"></div>
+
+<div class="divider"></div>
+
+<p class="muted" style="text-align:center">
+Ainda não tens uma conta?
+</p>
+
+<button class="secondary" id="showRegister">
+CRIAR CONTA
+</button>
+</section>
+
+<!-- REGISTO -->
+<section class="panel hidden" id="registerPanel">
+<h2>Criar uma conta</h2>
+<p class="muted">Preenche os teus dados para começar.</p>
+
+<label>Nome completo</label>
+<input id="fullName" type="text" placeholder="O teu nome">
+
+<label>Email</label>
+<input id="registerEmail" type="email" placeholder="O teu email">
+
+<label>Palavra-passe</label>
+<input id="registerPassword" type="password"
+placeholder="Mínimo de 8 caracteres">
+
+<button class="primary" id="registerBtn">
+REGISTAR CONTA
+</button>
+
+<div class="message" id="registerMessage"></div>
+
+<button class="linkbtn" id="backLogin">
+Já tens conta? Iniciar sessão
+</button>
+</section>
+
+<!-- REGISTO NA PLATAFORMA PARCEIRA -->
+<section class="panel hidden" id="partnerPanel">
+<h2>Registo na plataforma parceira</h2>
+
+<p class="muted">
+Para continuar, consulta a plataforma parceira através do nosso link oficial.
+</p>
+
+<div class="partner">
+<h3>ElephantBet</h3>
+<p class="muted">
+Acede à plataforma e consulta os seus termos e condições.
+</p>
+
+<a href="https://record.elephantbet.com/_FVpRNKuNewgWqcfzuvZcQGNd7ZgqdRLk/1/"
+target="_blank" rel="noopener">
+VISITAR ELEPHANTBET
+</a>
 </div>
 
-<div id="accountMessage"></div>
+<label>
+<input id="partnerConfirm" type="checkbox" style="width:auto">
+Confirmo que consultei a plataforma parceira.
+</label>
+
+<button class="primary" id="continueProof">
+CONTINUAR
+</button>
+
+<div class="message" id="partnerMessage"></div>
 </section>
 
-<section class="card hidden" id="waiting">
-<h2>⏳ Pedido em análise</h2>
-<p>O teu pedido está a aguardar a aprovação do administrador.</p>
-<p id="requestStatus" class="muted">Estado: pendente</p>
-<button class="secondary" id="checkStatus">VERIFICAR ESTADO</button>
-<button class="red" id="signOut">SAIR DA CONTA</button>
+<!-- ENVIO DO COMPROVATIVO -->
+<section class="panel hidden" id="proofPanel">
+<h2>Enviar comprovativo</h2>
+
+<p class="muted">
+Se decidiste fazer um depósito, podes enviar o comprovativo para análise.
+Não envies dados de cartão, PIN ou palavras-passe.
+</p>
+
+<label>Comprovativo (JPG, PNG ou PDF)</label>
+<input id="proofFile" type="file"
+accept="image/jpeg,image/png,application/pdf">
+
+<button class="primary" id="sendProof">
+ENVIAR COMPROVATIVO
+</button>
+
+<div class="message" id="proofMessage"></div>
 </section>
-<section class="card hidden" id="simulator">
-<h2>🎮 Simulador Aviator</h2>
-<p class="muted">Resultados aleatórios para demonstração. Não são previsões.</p>
+
+<!-- AGUARDAR APROVAÇÃO -->
+<section class="panel hidden" id="pendingPanel">
+<h2>Pedido recebido</h2>
+<p class="muted">
+O teu pedido está em análise pelo administrador.
+Aguarda a confirmação.
+</p>
+
+<p id="pendingStatus">Estado: pendente</p>
+
+<button class="secondary" id="checkStatus">
+VERIFICAR ESTADO
+</button>
+
+<button class="danger" id="logoutPending">
+SAIR DA CONTA
+</button>
+</section>
+<!-- CÓDIGO DE ACESSO -->
+<section class="panel hidden" id="codePanel">
+<h2>Ativar acesso</h2>
+<p class="muted">
+O teu pedido foi aprovado. Introduz o código individual que recebeste do administrador.
+</p>
+
+<label>Código de acesso</label>
+<input id="accessCode" type="text" placeholder="Introduz o teu código">
+
+<button class="primary" id="verifyCode">
+VALIDAR CÓDIGO
+</button>
+
+<div class="message" id="codeMessage"></div>
+</section>
+
+<!-- SIMULADOR -->
+<section class="panel hidden" id="simulatorPanel">
+<h2>AVIATOR RONDOM BOT</h2>
+<p class="muted">Simulador demonstrativo de resultados aleatórios.</p>
+
+<div class="divider"></div>
 
 <div class="multiplier" id="result">1.00x</div>
 
-<button class="primary" id="generate">GERAR RESULTADO</button>
-<button class="secondary" id="clearHistory">LIMPAR HISTÓRICO</button>
+<button class="primary" id="generateBtn">
+GERAR SIMULAÇÃO
+</button>
 
-<h3>Histórico</h3>
-<div class="history" id="history">Sem resultados.</div>
+<h3>Histórico de simulações</h3>
+<div class="history" id="history"></div>
 
-<p class="muted">
-<a href="https://record.elephantbet.com/_FVpRNKuNewgWqcfzuvZcQGNd7ZgqdRLk/1/" target="_blank">Visitar ElephantBet</a>
+<div class="divider"></div>
+
+<p class="notice">
+Os sinais apresentados pelo AVIATOR RONDOM BOT são estimativas geradas automaticamente e não garantem resultados nem ganhos. Utilize-os apenas como referência, jogue com responsabilidade e estabeleça sempre limites para as suas apostas. Saiba quando parar. Nunca aposte dinheiro que não pode perder.
 </p>
-<button class="red" id="logout">SAIR DO SIMULADOR</button>
+
+<button class="danger" id="logoutSimulator">SAIR DA CONTA</button>
 </section>
 
-<section class="card hidden" id="adminPanel">
-<h2>🛡️ Painel do administrador</h2>
-<p class="muted">Gestão dos pedidos de acesso.</p>
-<button class="secondary" id="refresh">ATUALIZAR PEDIDOS</button>
-<div id="adminMessage"></div>
-<div id="requests"></div>
-<button class="red" id="adminLogout">SAIR DO PAINEL</button>
-</section>
+<!-- PAINEL ADMINISTRATIVO OCULTO -->
+<section class="panel hidden" id="adminLoginPanel">
+<h2>Área administrativa</h2>
+<p class="muted">Acesso reservado ao administrador.</p>
 
-<section class="card" id="adminLogin">
-<h2>🔑 Acesso administrativo</h2>
-<p class="muted">Área reservada ao administrador.</p>
-<label>Email do administrador</label>
+<label>Email administrativo</label>
 <input id="adminEmail" type="email" placeholder="Email">
+
 <label>Palavra-passe</label>
 <input id="adminPassword" type="password" placeholder="Palavra-passe">
-<button class="secondary" id="adminEnter">ENTRAR COMO ADMINISTRADOR</button>
-<div id="adminLoginMessage"></div>
+
+<button class="primary" id="adminLoginBtn">
+ENTRAR NO PAINEL
+</button>
+
+<div class="message" id="adminLoginMessage"></div>
+
+<button class="linkbtn" id="closeAdmin">
+FECHAR
+</button>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section class="panel hidden" id="adminPanel">
+<h2>Painel administrativo</h2>
+<p class="muted">Pedidos recebidos para análise.</p>
+
+<button class="secondary" id="refreshAdmin">
+ATUALIZAR PEDIDOS
+</button>
+
+<div id="adminRequests"></div>
+
+<div class="divider"></div>
+
+<div id="generatedCodeArea" class="hidden">
+<h3>Código criado</h3>
+<p class="muted">
+Copia este código e envia-o ao utilizador. Ele só será mostrado agora.
+</p>
+<input id="generatedCode" readonly>
+<button class="primary" id="copyCode">COPIAR CÓDIGO</button>
+</div>
+
+<button class="danger" id="adminLogout">
+TERMINAR SESSÃO ADMIN
+</button>
 </section>
 
 <div class="notice">
-<strong>Responsabilidade:</strong> Proibido a menores de 18 anos. O simulador utiliza números aleatórios e não prevê resultados reais nem garante ganhos.
+<strong>18+</strong> | Apenas para adultos.
+Joga com responsabilidade.
 </div>
 
 </main>
-<footer>AVIATOR RONDOM BOT • Projeto demonstrativo</footer>
+
+<footer>
+AVIATOR RONDOM BOT © 2026
+</footer>
+
 <script>
-const SUPABASE_URL="https://lpxdnarqdiccqeaomzlm.supabase.co";
-const SUPABASE_KEY="sb_publishable_kmiFjhuVeabFNrmpmCwkeg_rYgV_jiF";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const $=id=>document.getElementById(id);
+/* CONFIGURAÇÃO SUPABASE */
+const SUPABASE_URL =
+"https://lpxdnarqdiccqeaomzlm.supabase.co";
 
-let currentUser=null;
-let isAdmin=false;
+const SUPABASE_KEY =
+"sb_publishable_kmiFjhuVeabFNrmpmCwkeg_rYgV_jiF";
 
-function show(id,text,error=false){
-$(id).textContent=text;
-$(id).style.color=error?"#ed5b68":"#f5bd45";
+const db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+/* ELEMENTOS */
+const $ = id => document.getElementById(id);
+
+const panels = [
+"loginPanel",
+"registerPanel",
+"partnerPanel",
+"proofPanel",
+"pendingPanel",
+"codePanel",
+"simulatorPanel",
+"adminLoginPanel",
+"adminPanel"
+];
+
+function showPanel(id){
+panels.forEach(p => $(p).classList.add("hidden"));
+$(id).classList.remove("hidden");
+window.scrollTo(0,0);
 }
 
-function hideAll(){
-["gate","account","waiting","simulator","adminPanel"].forEach(id=>{
-$(id).classList.add("hidden");
-});
+function message(id,text){
+$(id).textContent = text;
 }
 
-function showAccount(){
-hideAll();
-$("account").classList.remove("hidden");
-}
+let currentUser = null;
+let currentRequest = null;
+let adminMode = false;
+let titleTaps = 0;
 
-/* CÓDIGO DE ENTRADA */
-$("enterCode").addEventListener("click",async()=>{
-if($("accessCode").value.trim()!=="AVIATOR2026"){
-show("msg","Código incorreto. Tenta novamente.",true);
-return;
-}
-show("msg","Código aceite!");
-showAccount();
-await restoreSession();
-});
+/* REGISTO E LOGIN */
+$("showRegister").onclick = () => showPanel("registerPanel");
+$("backLogin").onclick = () => showPanel("loginPanel");
 
-/* CRIAR PEDIDO */
-async function createRequest(user){
-const {data:existing,error:readError}=await db
-.from("access_requests")
-.select("id,status")
-.eq("user_id",user.id)
-.maybeSingle();
+$("registerBtn").onclick = async () => {
+const name = $("fullName").value.trim();
+const email = $("registerEmail").value.trim();
+const password = $("registerPassword").value;
 
-if(readError)throw readError;
-if(existing)return existing;
-
-const full_name=$("name").value.trim() ||
-user.user_metadata?.full_name ||
-"Utilizador";
-
-const {data,error}=await db
-.from("access_requests")
-.insert([{user_id:user.id,full_name,email:user.email}])
-.select("id,status")
-.single();
-
-if(error)throw error;
-return data;
-}
-
-/* VERIFICAR APROVAÇÃO */
-async function checkAccess(user){
-currentUser=user;
-
-const {data,error}=await db
-.from("access_requests")
-.select("id,status")
-.eq("user_id",user.id)
-.maybeSingle();
-
-if(error){
-show("accountMessage","Erro ao consultar o pedido.",true);
+if(!name || !email || password.length < 8){
+message("registerMessage","Preenche os campos. A palavra-passe deve ter pelo menos 8 caracteres.");
 return;
 }
 
-if(!data){
-hideAll();
-$("account").classList.remove("hidden");
-show("accountMessage","Ainda não existe pedido de acesso. Entra novamente ou cria a tua conta.");
-return;
-}
+message("registerMessage","A criar a tua conta...");
 
-hideAll();
-
-if(data.status==="approved"){
-$("simulator").classList.remove("hidden");
-}else{
-$("waiting").classList.remove("hidden");
-$("requestStatus").textContent="Estado: "+data.status;
-}
-}
-
-/* REGISTAR */
-$("signup").addEventListener("click",async()=>{
-const name=$("name").value.trim();
-const email=$("email").value.trim();
-const password=$("password").value;
-
-if(name.length<2){
-show("accountMessage","Introduz o teu nome completo.",true);
-return;
-}
-if(password.length<8){
-show("accountMessage","A palavra-passe deve ter pelo menos 8 caracteres.",true);
-return;
-}
-
-show("accountMessage","A criar a tua conta...");
-
-const {data,error}=await db.auth.signUp({
+const {data,error} = await db.auth.signUp({
 email,
 password,
 options:{data:{full_name:name}}
 });
 
 if(error){
-show("accountMessage",error.message,true);
+message("registerMessage",error.message);
 return;
 }
 
 if(data.session){
-try{
-const request=await createRequest(data.user);
-show("accountMessage","Conta criada. Pedido enviado.");
-await checkAccess(data.user);
-}catch(error){
-show("accountMessage","Conta criada, mas não foi possível criar o pedido. Entra novamente para tentar.",true);
-}
+currentUser = data.user;
+await ensureRequest(name);
+await loadUserState();
 }else{
-show("accountMessage","Conta criada. Confirma o email recebido e depois entra na tua conta para enviar o pedido.");
+message("registerMessage","Conta criada. Confirma o teu email, se solicitado, e depois inicia sessão.");
 }
-});
+};
 
-/* ENTRAR COMO UTILIZADOR */
-$("login").addEventListener("click",async()=>{
-show("accountMessage","A iniciar sessão...");
+$("loginBtn").onclick = async () => {
+message("loginMessage","A iniciar sessão...");
 
-const {data,error}=await db.auth.signInWithPassword({
+const {data,error} = await db.auth.signInWithPassword({
 email:$("loginEmail").value.trim(),
 password:$("loginPassword").value
 });
 
 if(error){
-show("accountMessage",error.message,true);
+message("loginMessage",error.message);
 return;
 }
 
-try{
-const request=await createRequest(data.user);
-await checkAccess(data.user);
-}catch(error){
-show("accountMessage","Não foi possível consultar ou criar o pedido. Verifica a ligação.",true);
+currentUser = data.user;
+await ensureRequest();
+await loadUserState();
+};
+
+/* CRIAR PEDIDO DO UTILIZADOR */
+async function ensureRequest(name=""){
+if(!currentUser) return;
+
+const {data,error} = await db
+.from("access_requests")
+.select("*")
+.eq("user_id",currentUser.id)
+.maybeSingle();
+
+if(error) throw error;
+
+if(data){
+currentRequest = data;
+return;
 }
-});
+
+const {data:created,error:createError} = await db
+.from("access_requests")
+.insert({
+user_id:currentUser.id,
+full_name:name || currentUser.user_metadata?.full_name || "",
+email:currentUser.email,
+status:"pending",
+proof_status:"pending"
+})
+.select("*")
+.single();
+
+if(createError) throw createError;
+currentRequest = created;
+}
+
+/* ESTADO DA CONTA */
+async function loadUserState(){
+const {data,error} = await db
+.from("access_requests")
+.select("*")
+.eq("user_id",currentUser.id)
+.maybeSingle();
+
+if(error){
+alert("Não foi possível consultar o teu pedido: "+error.message);
+return;
+}
+
+currentRequest = data;
+
+if(!data){
+await ensureRequest();
+showPanel("partnerPanel");
+return;
+}
+
+if(data.status === "rejected"){
+showPanel("pendingPanel");
+$("pendingStatus").textContent =
+"Estado: pedido rejeitado. Contacta o administrador.";
+return;
+}
+
+if(data.access_code_used_at){
+showPanel("simulatorPanel");
+return;
+}
+
+if(data.status === "approved" && data.proof_status === "approved"){
+showPanel("codePanel");
+return;
+}
+
+if(data.proof_status === "submitted"){
+showPanel("pendingPanel");
+return;
+}
+
+showPanel("partnerPanel");
+}
+
+/* CONFIRMAÇÃO DA PLATAFORMA */
+$("continueProof").onclick = () => {
+if(!$("partnerConfirm").checked){
+message("partnerMessage","Confirma primeiro que consultaste a plataforma.");
+return;
+}
+showPanel("proofPanel");
+};
+
+/* ENVIAR COMPROVATIVO */
+$("sendProof").onclick = async () => {
+const file = $("proofFile").files[0];
+
+if(!file){
+message("proofMessage","Escolhe um ficheiro primeiro.");
+return;
+}
+
+if(file.size > 5*1024*1024){
+message("proofMessage","O ficheiro ultrapassa o limite de 5 MB.");
+return;
+}
+
+const allowed = [
+"image/jpeg",
+"image/png",
+"application/pdf"
+];
+
+if(!allowed.includes(file.type)){
+message("proofMessage","Formato não permitido.");
+return;
+}
+
+message("proofMessage","A enviar comprovativo...");
+
+const ext = file.name.split(".").pop().toLowerCase();
+const path = currentUser.id+"/"+crypto.randomUUID()+"."+ext;
+
+const {error:uploadError} = await db.storage
+.from("deposit-proofs")
+.upload(path,file,{upsert:false,contentType:file.type});
+
+if(uploadError){
+message("proofMessage",uploadError.message);
+return;
+}
+
+const {error:rpcError} = await db.rpc(
+"submit_deposit_proof",
+{p_path:path}
+);
+
+if(rpcError){
+message("proofMessage",rpcError.message);
+return;
+}
+
+message("proofMessage","Comprovativo enviado com sucesso.");
+await loadUserState();
+};
+/* VALIDAR CÓDIGO DO UTILIZADOR */
+$("verifyCode").onclick = async () => {
+const code = $("accessCode").value.trim();
+
+if(code.length < 8){
+message("codeMessage","Introduz um código válido.");
+return;
+}
+
+message("codeMessage","A validar código...");
+
+const {data,error} = await db.rpc(
+"verify_my_access_code",
+{p_code:code}
+);
+
+if(error){
+message("codeMessage",error.message);
+return;
+}
+
+if(data === true){
+message("codeMessage","Código validado!");
+await loadUserState();
+}else{
+message("codeMessage","Código inválido ou já utilizado.");
+}
+};
+
+/* SIMULADOR ALEATÓRIO */
+$("generateBtn").onclick = () => {
+const result = (1 + Math.random()*9).toFixed(2)+"x";
+$("result").textContent = result;
+
+const pill = document.createElement("span");
+pill.className = "pill";
+pill.textContent = result;
+
+$("history").prepend(pill);
+
+while($("history").children.length > 10){
+$("history").lastChild.remove();
+}
+};
 
 /* ATUALIZAR ESTADO */
-$("checkStatus").addEventListener("click",async()=>{
-if(currentUser)await checkAccess(currentUser);
-});
+$("checkStatus").onclick = async () => {
+await loadUserState();
+};
 
-/* SAIR DA CONTA */
-async function userLogout(){
+$("logoutPending").onclick = logout;
+$("logoutSimulator").onclick = logout;
+
+async function logout(){
 await db.auth.signOut();
-currentUser=null;
-isAdmin=false;
-hideAll();
-$("gate").classList.remove("hidden");
-$("accessCode").value="";
-$("accountMessage").textContent="";
+currentUser = null;
+currentRequest = null;
+showPanel("loginPanel");
 }
-$("signOut").addEventListener("click",userLogout);
-$("logout").addEventListener("click",userLogout);
 
-/* SIMULADOR */
-$("generate").addEventListener("click",()=>{
-const value=(1+Math.random()*9).toFixed(2);
-$("result").textContent=value+"x";
+/* ADMINISTRADOR: ACESSO ESCONDIDO */
+$("brand").onclick = () => {
+titleTaps++;
+if(titleTaps >= 5){
+titleTaps = 0;
+showPanel("adminLoginPanel");
+}
+};
 
-const history=$("history");
-if(history.textContent==="Sem resultados.")history.textContent="";
+$("closeAdmin").onclick = () => showPanel("loginPanel");
 
-const item=document.createElement("span");
-item.className="pill";
-item.textContent=value+"x";
-history.prepend(item);
+/* ENTRADA ADMINISTRATIVA */
+$("adminLoginBtn").onclick = async () => {
+message("adminLoginMessage","A verificar acesso...");
 
-while(history.children.length>12)history.lastElementChild.remove();
-});
-
-$("clearHistory").addEventListener("click",()=>{
-$("result").textContent="1.00x";
-$("history").textContent="Sem resultados.";
-});
-
-/* ENTRADA DO ADMINISTRADOR */
-$("adminEnter").addEventListener("click",async()=>{
-show("adminLoginMessage","A verificar administrador...");
-
-const {data,error}=await db.auth.signInWithPassword({
+const {data,error} = await db.auth.signInWithPassword({
 email:$("adminEmail").value.trim(),
 password:$("adminPassword").value
 });
 
 if(error){
-show("adminLoginMessage","Email ou palavra-passe inválidos.",true);
+message("adminLoginMessage",error.message);
 return;
 }
 
-const user=data.user;
+currentUser = data.user;
 
-const {data:admin,error:adminError}=await db
+const {data:admin,error:adminError} = await db
 .from("admin_users")
 .select("user_id")
-.eq("user_id",user.id)
+.eq("user_id",currentUser.id)
 .maybeSingle();
 
-if(adminError||!admin){
+if(adminError || !admin){
 await db.auth.signOut();
-show("adminLoginMessage","Esta conta não tem autorização de administrador.",true);
+currentUser = null;
+message("adminLoginMessage","Acesso não autorizado.");
 return;
 }
 
-currentUser=user;
-isAdmin=true;
-hideAll();
-$("adminPanel").classList.remove("hidden");
-await loadRequests();
-});
+adminMode = true;
+showPanel("adminPanel");
+await loadAdminRequests();
+};
 
-/* LISTA DE PEDIDOS */
-async function loadRequests(){
-if(!isAdmin)return;
+/* LISTAR PEDIDOS */
+$("refreshAdmin").onclick = loadAdminRequests;
 
-show("adminMessage","A carregar pedidos...");
+async function loadAdminRequests(){
+if(!adminMode) return;
 
-const {data,error}=await db
+$("adminRequests").textContent = "A carregar pedidos...";
+
+const {data,error} = await db
 .from("access_requests")
-.select("id,full_name,email,status")
+.select("id,full_name,email,status,proof_status,proof_path,created_at")
 .order("created_at",{ascending:false});
 
 if(error){
-show("adminMessage","Erro ao carregar pedidos.",true);
+$("adminRequests").textContent = error.message;
 return;
 }
 
-const area=$("requests");
-area.innerHTML="";
+$("adminRequests").innerHTML = "";
 
 if(!data.length){
-area.textContent="Ainda não existem pedidos.";
-}else{
-data.forEach(request=>{
-const card=document.createElement("div");
-card.className="card";
-
-const title=document.createElement("p");
-title.textContent=request.full_name+" — "+request.email;
-
-const status=document.createElement("p");
-status.textContent="Estado: "+request.status;
-
-const approve=document.createElement("button");
-approve.className="green";
-approve.textContent="APROVAR";
-approve.addEventListener("click",()=>updateRequest(request.id,"approved"));
-
-const reject=document.createElement("button");
-reject.className="red";
-reject.textContent="REJEITAR";
-reject.addEventListener("click",()=>updateRequest(request.id,"rejected"));
-
-card.append(title,status,approve,reject);
-area.appendChild(card);
-});
+$("adminRequests").textContent = "Ainda não existem pedidos.";
+return;
 }
 
-show("adminMessage",data.length+" pedido(s) encontrado(s).");
+for(const item of data){
+const card = document.createElement("div");
+card.className = "request";
+
+const title = document.createElement("h3");
+title.textContent = item.full_name || "Utilizador";
+
+const email = document.createElement("p");
+email.textContent = item.email || "";
+
+const status = document.createElement("p");
+status.textContent =
+"Pedido: "+item.status+" | Comprovativo: "+item.proof_status;
+
+card.append(title,email,status);
+
+if(item.proof_path){
+const preview = document.createElement("button");
+preview.className = "secondary";
+preview.textContent = "VER COMPROVATIVO";
+
+preview.onclick = async () => {
+const {data:link,error:linkError} = await db.storage
+.from("deposit-proofs")
+.createSignedUrl(item.proof_path,120);
+
+if(linkError){
+alert(linkError.message);
+return;
 }
 
-async function updateRequest(id,status){
-if(!isAdmin)return;
+window.open(link.signedUrl,"_blank");
+};
 
-const {error}=await db
+card.append(preview);
+}
+
+if(item.proof_status === "submitted" &&
+item.status === "pending"){
+
+const approve = document.createElement("button");
+approve.className = "primary";
+approve.textContent = "APROVAR E CRIAR CÓDIGO";
+
+approve.onclick = () => issueCode(item.id);
+
+const reject = document.createElement("button");
+reject.className = "danger";
+reject.textContent = "REJEITAR PEDIDO";
+
+reject.onclick = () => rejectRequest(item.id);
+
+card.append(approve,reject);
+}
+
+$("adminRequests").append(card);
+}
+}
+
+/* CRIAR CÓDIGO INDIVIDUAL */
+async function issueCode(requestId){
+const bytes = new Uint8Array(12);
+crypto.getRandomValues(bytes);
+
+const code = Array.from(bytes)
+.map(b=>b.toString(16).padStart(2,"0"))
+.join("")
+.toUpperCase();
+
+const {error} = await db.rpc(
+"admin_issue_access_code",
+{
+p_request_id:requestId,
+p_code:code
+}
+);
+
+if(error){
+alert("Erro ao aprovar: "+error.message);
+return;
+}
+
+$("generatedCode").value = code;
+$("generatedCodeArea").classList.remove("hidden");
+
+await loadAdminRequests();
+window.scrollTo(0,document.body.scrollHeight);
+}
+
+/* COPIAR CÓDIGO */
+$("copyCode").onclick = async () => {
+const code = $("generatedCode").value;
+
+try{
+await navigator.clipboard.writeText(code);
+alert("Código copiado. Envia-o ao utilizador.");
+}catch(e){
+$("generatedCode").select();
+alert("Seleciona e copia o código manualmente.");
+}
+};
+
+/* REJEITAR PEDIDO */
+async function rejectRequest(id){
+if(!confirm("Tens a certeza de que queres rejeitar este pedido?")) return;
+
+const {error} = await db
 .from("access_requests")
-.update({status})
+.update({
+status:"rejected",
+proof_status:"rejected"
+})
 .eq("id",id);
 
 if(error){
-show("adminMessage","Erro ao atualizar pedido.",true);
+alert(error.message);
 return;
 }
 
-await loadRequests();
+alert("Pedido rejeitado.");
+await loadAdminRequests();
 }
 
-$("refresh").addEventListener("click",loadRequests);
+/* SAIR DO PAINEL ADMIN */
+$("adminLogout").onclick = async () => {
+adminMode = false;
+await logout();
+};
 
-/* SAIR DO PAINEL */
-$("adminLogout").addEventListener("click",userLogout);
+/* RECUPERAR SESSÃO EXISTENTE */
+(async()=>{
+const {data} = await db.auth.getSession();
 
-/* RESTAURAR SESSÃO */
-async function restoreSession(){
-const {data}=await db.auth.getSession();
 if(data.session){
-await checkAccess(data.session.user);
+currentUser = data.session.user;
+try{
+await ensureRequest();
+await loadUserState();
+}catch(error){
+console.error(error);
+showPanel("loginPanel");
 }
+}else{
+showPanel("loginPanel");
 }
-/* NOVA ENTRADA PROFISSIONAL */
+})();
+</script>
 
-$("gate").classList.add("hidden");
-$("account").classList.remove("hidden");
-$("signupArea").classList.add("hidden");
-$("loginArea").classList.remove("hidden");
-$("adminLogin").classList.add("hidden");
-
-/* BOTÃO DE REGISTO */
-const registerLink=document.createElement("button");
-registerLink.className="secondary";
-registerLink.textContent="Não tens conta? REGISTA-TE AQUI";
-registerLink.style.marginTop="15px";
-
-$("loginArea").appendChild(registerLink);
-
-registerLink.addEventListener("click",()=>{
-$("loginArea").classList.add("hidden");
-$("signupArea").classList.remove("hidden");
-});
-
-/* VOLTAR AO INÍCIO DE SESSÃO */
-const backLogin=document.createElement("button");
-backLogin.className="secondary";
-backLogin.textContent="Já tens conta? INICIAR SESSÃO";
-backLogin.style.marginTop="15px";
-
-$("signupArea").appendChild(backLogin);
-
-backLogin.addEventListener("click",()=>{
-$("signupArea").classList.add("hidden");
-$("loginArea").classList.remove("hidden");
-});
-
-/* ACESSO SECRETO DO ADMINISTRADOR */
-const secretTarget=
-document.querySelector("header h1") ||
-document.querySelector("header") ||
-document.querySelector("h1");
-
-let secretTaps=0;
-
-if(secretTarget){
-secretTarget.addEventListener("click",()=>{
-secretTaps++;
-
-if(secretTaps>=5){
-hideAll();
-$("adminLogin").classList.remove("hidden");
-secretTaps=0;
-}
-});
-}
-
-/* RESTAURAR SESSÃO */
-restoreSession();</script>
 </body>
 </html>
