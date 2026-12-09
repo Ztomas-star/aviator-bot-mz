@@ -442,6 +442,61 @@ if(data.session){
 await checkAccess(data.session.user);
 }
 }
-</script>
+/* NOVA ENTRADA PROFISSIONAL */
+
+$("gate").classList.add("hidden");
+$("account").classList.remove("hidden");
+$("signupArea").classList.add("hidden");
+$("loginArea").classList.remove("hidden");
+$("adminLogin").classList.add("hidden");
+
+/* BOTÃO DE REGISTO */
+const registerLink=document.createElement("button");
+registerLink.className="secondary";
+registerLink.textContent="Não tens conta? REGISTA-TE AQUI";
+registerLink.style.marginTop="15px";
+
+$("loginArea").appendChild(registerLink);
+
+registerLink.addEventListener("click",()=>{
+$("loginArea").classList.add("hidden");
+$("signupArea").classList.remove("hidden");
+});
+
+/* VOLTAR AO INÍCIO DE SESSÃO */
+const backLogin=document.createElement("button");
+backLogin.className="secondary";
+backLogin.textContent="Já tens conta? INICIAR SESSÃO";
+backLogin.style.marginTop="15px";
+
+$("signupArea").appendChild(backLogin);
+
+backLogin.addEventListener("click",()=>{
+$("signupArea").classList.add("hidden");
+$("loginArea").classList.remove("hidden");
+});
+
+/* ACESSO SECRETO DO ADMINISTRADOR */
+const secretTarget=
+document.querySelector("header h1") ||
+document.querySelector("header") ||
+document.querySelector("h1");
+
+let secretTaps=0;
+
+if(secretTarget){
+secretTarget.addEventListener("click",()=>{
+secretTaps++;
+
+if(secretTaps>=5){
+hideAll();
+$("adminLogin").classList.remove("hidden");
+secretTaps=0;
+}
+});
+}
+
+/* RESTAURAR SESSÃO */
+restoreSession();</script>
 </body>
 </html>
