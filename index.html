@@ -593,7 +593,7 @@ return;
 message("forgotMessage","A enviar link de recuperação...");
 
 const {error} = await db.auth.resetPasswordForEmail(email,{
-redirectTo:window.location.origin
+redirectTo:"https://ztomas-star.github.io/aviator-bot-mz/"
 });
 
 if(error){
