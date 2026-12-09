@@ -458,6 +458,24 @@ const db = window.supabase.createClient(
 SUPABASE_URL,
 SUPABASE_KEY
 );
+/* RECUPERAÇÃO E ALTERAÇÃO DE PALAVRA-PASSE */
+const recoveryPanel = document.createElement("section");
+recoveryPanel.className = "panel hidden";
+recoveryPanel.id = "recoveryPanel";
+
+recoveryPanel.innerHTML = `
+<h2>Nova palavra-passe</h2>
+<p class="muted">Define uma nova palavra-passe para a tua conta.</p>
+
+<label>Nova palavra-passe</label>
+<input id="newPassword" type="password" placeholder="Mínimo de 8 caracteres">
+
+<button class="primary" id="saveNewPassword">GUARDAR NOVA PALAVRA-PASSE</button>
+
+<div class="message" id="recoveryMessage"></div>
+`;
+
+document.querySelector("main").appendChild(recoveryPanel);
 
 /* ELEMENTOS */
 const $ = id => document.getElementById(id);
