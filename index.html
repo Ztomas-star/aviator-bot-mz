@@ -507,6 +507,43 @@ let currentUser = null;
 let currentRequest = null;
 let adminMode = false;
 let titleTaps = 0;
+/* FINALIZAR RECUPERAÇÃO DA PALAVRA-PASSE */
+
+db.auth.onAuthStateChange((event, session) => {
+  if(event === "PASSWORD_RECOVERY"){
+    currentUser = session?.user || null;
+    showPanel("recoveryPanel");
+  }
+});
+
+$("saveNewPassword").onclick = async () => {
+  const password = $("newPassword").value;
+
+  if(password.length < 8){
+    message("recoveryMessage","A palavra-passe deve ter pelo menos 8 caracteres.");
+    return;
+  }
+
+  message("recoveryMessage","A atualizar palavra-passe...");
+
+  const {error} = await db.auth.updateUser({
+    password: password
+  });
+
+  if(error){
+    message("recoveryMessage",error.message);
+    return;
+  }
+
+  message("recoveryMessage","Palavra-passe atualizada com sucesso!");
+
+  await db.auth.signOut();
+  currentUser = null;
+  currentRequest = null;
+
+  showPanel("loginPanel");
+  message("loginMessage","Já podes entrar com a tua nova palavra-passe.");
+};
 
 /* REGISTO E LOGIN */
 $("showRegister").onclick = () => showPanel("registerPanel");
