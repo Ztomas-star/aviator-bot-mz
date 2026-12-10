@@ -784,6 +784,53 @@ if(createError) throw createError;
 currentRequest = created;
 }
 
+/* CARREGAR HISTÓRICO DO SUPABASE */
+
+async function loadDemoSignalHistory() {
+  if (!currentUser || !currentUser.id) return;
+
+  const history = $("signalHistory");
+  history.innerHTML = "";
+
+  const { data, error } = await db
+    .from("demo_signal_history")
+    .select("multiplier, created_at")
+    .eq("user_id", currentUser.id)
+    .order("created_at", { ascending: false })
+    .limit(20);
+
+  if (error) {
+    history.textContent = "Erro ao carregar o histórico.";
+    console.error(error.message);
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    history.textContent = "Ainda não existem simulações.";
+    return;
+  }
+
+  data.forEach(record => {
+    const time = formatMaputoTime(new Date(record.created_at));
+    const value = Number(record.multiplier).toFixed(2);
+
+    const item = document.createElement("span");
+    item.className = "pill";
+    item.textContent = time + " · " + value + "x";
+
+    history.appendChild(item);
+  });
+
+  const latest = data[0];
+  $("latestSignal").textContent =
+    Number(latest.multiplier).toFixed(2) + "x";
+
+  $("signalTime").textContent =
+    "Simulação gerada às " +
+    formatMaputoTime(new Date(latest.created_at));
+}
+
+/* FIM DO HISTÓRICO */
 /* ESTADO DA CONTA */
 async function loadUserState(){
 const {data,error} = await db
@@ -813,8 +860,9 @@ return;
 }
 
 if(data.status === "approved" && data.proof_status === "approved"){
-showPanel("simulatorPanel");
-return;
+  showPanel("simulatorPanel");
+  await loadDemoSignalHistory();
+  return;
 }
 
 if(data.proof_status === "submitted"){
