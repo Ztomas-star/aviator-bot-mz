@@ -1086,10 +1086,18 @@ await logout();
 const {data} = await db.auth.getSession();
 
 if(data.session){
-currentUser = data.session.user;
-try{
-await ensureRequest();
-await loadUserState();
+currentUser = data.user;
+
+try {
+  await ensureRequest();
+  await loadUserState();
+} catch (err) {
+  message(
+    "loginMessage",
+    "Erro ao carregar a conta: " + err.message
+  );
+  console.error("Erro no login:", err);
+}
 }catch(error){
 console.error(error);
 showPanel("loginPanel");
