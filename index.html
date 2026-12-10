@@ -908,6 +908,59 @@ message("codeMessage","Código inválido ou já utilizado.");
 }
 };
 
+/* RELÓGIO E CICLO AUTOMÁTICO */
+let cycleMinutes = 5;
+
+function updateCycleClock(){
+
+  const now = new Date();
+
+  const clock = new Intl.DateTimeFormat("pt-PT", {
+    timeZone:"Africa/Maputo",
+    hour:"2-digit",
+    minute:"2-digit",
+    second:"2-digit",
+    hour12:false
+  }).format(now);
+
+  $("mozambiqueClock").textContent = clock;
+
+  const duration = cycleMinutes * 60 * 1000;
+  const remaining = duration - (Date.now() % duration);
+
+  const totalSeconds = Math.ceil(remaining / 1000);
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+
+  $("cycleCountdown").textContent =
+    String(minutes).padStart(2,"0") + ":" +
+    String(seconds).padStart(2,"0");
+
+  $("cycleStatus").textContent =
+    "Ciclo automático de " + cycleMinutes + " minutos";
+}
+
+$("fiveMinBtn").onclick = () => {
+  cycleMinutes = 5;
+
+  $("fiveMinBtn").classList.add("active");
+  $("oneMinBtn").classList.remove("active");
+
+  updateCycleClock();
+};
+
+$("oneMinBtn").onclick = () => {
+  cycleMinutes = 1;
+
+  $("oneMinBtn").classList.add("active");
+  $("fiveMinBtn").classList.remove("active");
+
+  updateCycleClock();
+};
+
+updateCycleClock();
+setInterval(updateCycleClock, 250);
+
 /* SIMULADOR ALEATÓRIO */
 $("generateBtn").onclick = () => {
 const result = (1 + Math.random()*9).toFixed(2)+"x";
