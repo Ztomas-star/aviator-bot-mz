@@ -800,7 +800,7 @@ async function loadDemoSignalHistory() {
     .limit(20);
 
   if (error) {
-    history.textContent = "Erro ao carregar o histórico.";
+    history.textContent = "ERRO: " + error.message;
     console.error(error.message);
     return;
   }
