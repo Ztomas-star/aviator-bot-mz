@@ -670,8 +670,14 @@ return;
 }
 
 currentUser = data.user;
-await ensureRequest();
-await loadUserState();
+
+try {
+  await ensureRequest();
+  await loadUserState();
+} catch (err) {
+  message("loginMessage", "Erro ao carregar a conta: " + err.message);
+  console.error("Erro no login:", err);
+}
 };
 
 /* CRIAR PEDIDO DO UTILIZADOR */
