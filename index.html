@@ -931,12 +931,12 @@ function formatMaputoTime(date) {
   }).format(date);
 }
 
-function generateDemoSignal() {
-  const value = (1.10 + Math.random() * 8.90).toFixed(2);
+async function generateDemoSignal() {
+  const value = Number((1.10 + Math.random() * 8.90).toFixed(2));
   const now = new Date();
   const time = formatMaputoTime(now);
 
-  $("latestSignal").textContent = value + "x";
+  $("latestSignal").textContent = value.toFixed(2) + "x";
   $("signalTime").textContent =
     "Simulação gerada às " + time;
 
@@ -944,15 +944,27 @@ function generateDemoSignal() {
 
   const item = document.createElement("span");
   item.className = "pill";
-  item.textContent = time + " · " + value + "x";
+  item.textContent = time + " · " + value.toFixed(2) + "x";
 
   history.prepend(item);
 
   while (history.children.length > 20) {
     history.removeChild(history.lastElementChild);
   }
-}
 
+  if (currentUser && currentUser.id) {
+    const { error } = await db
+      .from("demo_signal_history")
+      .insert({
+        user_id: currentUser.id,
+        multiplier: value
+      });
+
+    if (error) {
+      console.error("Erro ao guardar histórico:", error.message);
+    }
+  }
+}
 function updateCycleClock() {
   const now = Date.now();
 
