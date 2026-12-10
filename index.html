@@ -220,8 +220,8 @@ AVIATOR <span>RONDOM BOT</span>
 <h2>Bem-vindo de volta!</h2>
 <p class="muted">Inicia sessão para continuares.</p>
 
-<label>Email</label>
-<input id="loginEmail" type="email" placeholder="O teu email">
+<label>E-mail ou número de telefone</label>
+<input id="loginEmail" type="text" placeholder="E-mail ou número (ex.: 84xxxxxxx)">
 
 <label>Palavra-passe</label>
 <input id="loginPassword" type="password" placeholder="A tua palavra-passe">
@@ -256,8 +256,8 @@ CRIAR CONTA
 <label>Nome completo</label>
 <input id="fullName" type="text" placeholder="O teu nome">
 
-<label>Email</label>
-<input id="registerEmail" type="email" placeholder="O teu email">
+<label>E-mail ou número de telefone</label>
+<input id="registerEmail" type="text" placeholder="E-mail ou número (ex.: 84xxxxxxx)">
 
 <label>Palavra-passe</label>
 <input id="registerPassword" type="password"
@@ -549,22 +549,55 @@ $("saveNewPassword").onclick = async () => {
 $("showRegister").onclick = () => showPanel("registerPanel");
 $("backLogin").onclick = () => showPanel("loginPanel");
 
+function normalizeLoginIdentifier(value){
+const raw = (value || "").trim();
+
+if(raw.includes("@")){
+const email = raw.toLowerCase();
+if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+return {authEmail:email, display:raw};
+}
+return null;
+}
+
+let digits = raw.replace(/\D/g,"");
+
+if(digits.startsWith("258")){
+digits = digits.slice(3);
+}
+
+if(digits.length !== 9 || !digits.startsWith("8")){
+return null;
+}
+
+return {
+authEmail:"mz"+digits+"@phone.aviator.invalid",
+display:raw
+};
+}
+
 $("registerBtn").onclick = async () => {
 const name = $("fullName").value.trim();
-const email = $("registerEmail").value.trim();
+const identifier = $("registerEmail").value.trim();
 const password = $("registerPassword").value;
+const normalized = normalizeLoginIdentifier(identifier);
 
-if(!name || !email || password.length < 8){
-message("registerMessage","Preenche os campos. A palavra-passe deve ter pelo menos 8 caracteres.");
+if(!name || !normalized || password.length < 8){
+message("registerMessage","Introduz um e-mail válido ou número moçambicano válido. A palavra-passe deve ter pelo menos 8 caracteres.");
 return;
 }
 
 message("registerMessage","A criar a tua conta...");
 
 const {data,error} = await db.auth.signUp({
-email,
+email:normalized.authEmail,
 password,
-options:{data:{full_name:name}}
+options:{
+data:{
+full_name:name,
+login_identifier:identifier
+}
+}
 });
 
 if(error){
@@ -577,22 +610,33 @@ currentUser = data.user;
 await ensureRequest(name);
 await loadUserState();
 }else{
-message("registerMessage","Conta criada. Confirma o teu email, se solicitado, e depois inicia sessão.");
+message("registerMessage","Conta criada. Agora inicia sessão.");
 }
 };
 
 /* RECUPERAR PALAVRA-PASSE */
 $("forgotPassword").onclick = async () => {
-const email = $("loginEmail").value.trim();
+const identifier = $("loginEmail").value.trim();
+const normalized = normalizeLoginIdentifier(identifier);
 
-if(!email){
-message("forgotMessage","Primeiro escreve o teu email no campo Email.");
+if(!identifier){
+message("forgotMessage","Primeiro escreve o teu e-mail ou número.");
+return;
+}
+
+if(!normalized){
+message("forgotMessage","Introduz um e-mail válido ou número moçambicano válido.");
+return;
+}
+
+if(!identifier.includes("@")){
+message("forgotMessage","A recuperação por número ainda não está disponível. Contacta o administrador para recuperar a conta.");
 return;
 }
 
 message("forgotMessage","A enviar link de recuperação...");
 
-const {error} = await db.auth.resetPasswordForEmail(email,{
+const {error} = await db.auth.resetPasswordForEmail(normalized.authEmail,{
 redirectTo:"https://ztomas-star.github.io/aviator-bot-mz/"
 });
 
@@ -601,18 +645,27 @@ message("forgotMessage",error.message);
 return;
 }
 
-message("forgotMessage","Se o email estiver registado, receberás um link para criar uma nova palavra-passe. Verifica também o spam.");
+message("forgotMessage","Se o e-mail estiver registado, receberás um link de recuperação. Verifica também o spam.");
 };
 $("loginBtn").onclick = async () => {
+const identifier = $("loginEmail").value.trim();
+const password = $("loginPassword").value;
+const normalized = normalizeLoginIdentifier(identifier);
+
+if(!normalized || !password){
+message("loginMessage","Introduz um e-mail ou número válido e a tua palavra-passe.");
+return;
+}
+
 message("loginMessage","A iniciar sessão...");
 
 const {data,error} = await db.auth.signInWithPassword({
-email:$("loginEmail").value.trim(),
-password:$("loginPassword").value
+email:normalized.authEmail,
+password
 });
 
 if(error){
-message("loginMessage",error.message);
+message("loginMessage","Dados de acesso incorrectos. Verifica e tenta novamente.");
 return;
 }
 
@@ -643,7 +696,7 @@ const {data:created,error:createError} = await db
 .insert({
 user_id:currentUser.id,
 full_name:name || currentUser.user_metadata?.full_name || "",
-email:currentUser.email,
+email:currentUser.user_metadata?.login_identifier || currentUser.email,
 status:"pending",
 proof_status:"pending"
 })
@@ -682,13 +735,8 @@ $("pendingStatus").textContent =
 return;
 }
 
-if(data.access_code_used_at){
-showPanel("simulatorPanel");
-return;
-}
-
 if(data.status === "approved" && data.proof_status === "approved"){
-showPanel("codePanel");
+showPanel("simulatorPanel");
 return;
 }
 
@@ -933,9 +981,25 @@ item.status === "pending"){
 
 const approve = document.createElement("button");
 approve.className = "primary";
-approve.textContent = "APROVAR E CRIAR CÓDIGO";
+approve.textContent = "APROVAR ACESSO";
 
-approve.onclick = () => issueCode(item.id);
+approve.onclick = async () => {
+approve.disabled = true;
+
+const {error} = await db.rpc(
+"admin_approve_access_request",
+{p_request_id:item.id}
+);
+
+if(error){
+alert("Erro ao aprovar: "+error.message);
+approve.disabled = false;
+return;
+}
+
+alert("Acesso aprovado com sucesso!");
+await loadAdminRequests();
+};
 
 const reject = document.createElement("button");
 reject.className = "danger";
@@ -997,20 +1061,17 @@ alert("Seleciona e copia o código manualmente.");
 async function rejectRequest(id){
 if(!confirm("Tens a certeza de que queres rejeitar este pedido?")) return;
 
-const {error} = await db
-.from("access_requests")
-.update({
-status:"rejected",
-proof_status:"rejected"
-})
-.eq("id",id);
+const {error} = await db.rpc(
+"admin_reject_access_request",
+{p_request_id:id}
+);
 
 if(error){
-alert(error.message);
+alert("Erro ao rejeitar: "+error.message);
 return;
 }
 
-alert("Pedido rejeitado.");
+alert("Pedido rejeitado com sucesso!");
 await loadAdminRequests();
 }
 
