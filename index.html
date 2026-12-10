@@ -1089,28 +1089,32 @@ await logout();
 
 /* RECUPERAR SESSÃO EXISTENTE */
 (async()=>{
-const {data} = await db.auth.getSession();
+  try {
+    const {data,error} = await db.auth.getSession();
 
-if(data.session){
-currentUser = data.user;
+    if(error) throw error;
 
-try {
-  await ensureRequest();
-  await loadUserState();
-} catch (err) {
-  message(
-    "loginMessage",
-    "Erro ao carregar a conta: " + err.message
-  );
-  console.error("Erro no login:", err);
-}
-}catch(error){
-console.error(error);
-showPanel("loginPanel");
-}
-}else{
-showPanel("loginPanel");
-}
+    if(data.session){
+      currentUser = data.session.user;
+
+      try {
+        await ensureRequest();
+        await loadUserState();
+      } catch(err) {
+        message(
+          "loginMessage",
+          "Erro ao carregar a conta: " + err.message
+        );
+        showPanel("loginPanel");
+      }
+    } else {
+      showPanel("loginPanel");
+    }
+
+  } catch(error) {
+    console.error("Erro ao recuperar sessão:", error);
+    showPanel("loginPanel");
+  }
 })();
 </script>
 
