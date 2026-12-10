@@ -403,51 +403,53 @@ VALIDAR CÓDIGO
 <div class="message" id="codeMessage"></div>
 </section>
 
-<!-- SIMULADOR -->
+<!-- PAINEL DE SINAIS -->
 <section class="panel hidden" id="simulatorPanel">
+
 <h2>AVIATOR RONDOM BOT</h2>
-<p class="muted">Simulador demonstrativo de resultados aleatórios.</p>
-<h2>AVIATOR RONDOM BOT</h2>
-<p class="muted">Simulador demonstrativo de resultados aleatórios.</p>
+<p class="muted">Sistema automático de horários.</p>
 
 <div class="timer-box">
-
   <div class="timer-label">HORA DE MOÇAMBIQUE</div>
   <div class="timer-clock" id="mozambiqueClock">00:00:00</div>
 
   <div class="divider"></div>
 
-  <div class="timer-label">PRÓXIMA ATUALIZAÇÃO DO CICLO</div>
+  <div class="timer-label">PRÓXIMA ATUALIZAÇÃO</div>
   <div class="timer-count" id="cycleCountdown">05:00</div>
 
   <div class="timer-label" id="cycleStatus">
-    Ciclo automático de 5 minutos
+    Ciclo automático
   </div>
 
   <div class="timer-options">
     <button type="button" class="active" id="fiveMinBtn">5 MIN</button>
     <button type="button" id="oneMinBtn">1 MIN</button>
   </div>
-
 </div>
-<div class="divider"></div>
-
-<div class="multiplier" id="result">1.00x</div>
-
-<button class="primary" id="generateBtn">
-GERAR SIMULAÇÃO
-</button>
-
-<h3>Histórico de simulações</h3>
-<div class="history" id="history"></div>
 
 <div class="divider"></div>
 
-<p class="notice">
-Os sinais apresentados pelo AVIATOR RONDOM BOT são estimativas geradas automaticamente e não garantem resultados nem ganhos. Utilize-os apenas como referência, jogue com responsabilidade e estabeleça sempre limites para as suas apostas. Saiba quando parar. Nunca aposte dinheiro que não pode perder.
+<h3>ÚLTIMA ATUALIZAÇÃO</h3>
+
+<div class="multiplier" id="latestSignal">
+  A AGUARDAR...
+</div>
+
+<p class="muted" id="signalTime">
+O próximo ciclo será apresentado automaticamente.
 </p>
 
-<button class="danger" id="logoutSimulator">SAIR DA CONTA</button>
+<p class="notice">
+Este painel organiza horários automaticamente.
+Não prevê resultados reais do Aviator nem garante ganhos.
+</p>
+
+<button class="danger" id="logoutSimulator">
+SAIR DA CONTA
+</button>
+
+</section>
 </section>
 
 <!-- PAINEL ADMINISTRATIVO OCULTO -->
