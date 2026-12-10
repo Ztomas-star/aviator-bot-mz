@@ -403,48 +403,57 @@ VALIDAR CÓDIGO
 <div class="message" id="codeMessage"></div>
 </section>
 
+
 <!-- PAINEL DE SINAIS -->
 <section class="panel hidden" id="simulatorPanel">
 
-<div class="timer-box">
-  <div class="timer-label">HORA DE MOÇAMBIQUE</div>
-  <div class="timer-clock" id="mozambiqueClock">00:00:00</div>
+  <div class="timer-box">
+    <div class="timer-label">HORA DE MOÇAMBIQUE</div>
+    <div class="timer-clock" id="mozambiqueClock">00:00:00</div>
+
+    <div class="divider"></div>
+
+    <div class="timer-label">PRÓXIMA ATUALIZAÇÃO</div>
+    <div class="timer-count" id="cycleCountdown">05:00</div>
+
+    <div class="timer-options">
+      <button type="button" class="active" id="fiveMinBtn">5 MIN</button>
+      <button type="button" id="oneMinBtn">1 MIN</button>
+    </div>
+  </div>
 
   <div class="divider"></div>
 
-  <div class="timer-label">PRÓXIMA ATUALIZAÇÃO</div>
-  <div class="timer-count" id="cycleCountdown">05:00</div>
-
-  <div class="timer-label" id="cycleStatus">
-    Ciclo automático
+  <div class="signal-card">
+    <div class="timer-label">ÚLTIMO SINAL DEMONSTRATIVO</div>
+    <div class="multiplier" id="latestSignal">A AGUARDAR...</div>
+    <p class="muted" id="signalTime">A aguardar atualização...</p>
   </div>
 
-  <div class="timer-options">
-    <button type="button" class="active" id="fiveMinBtn">5 MIN</button>
-    <button type="button" id="oneMinBtn">1 MIN</button>
+  <div class="signal-card">
+    <div class="timer-label">PRÓXIMO SINAL</div>
+    <div class="timer-count" id="nextSignal">A AGUARDAR</div>
+    <p class="muted">Horário previsto da próxima simulação</p>
   </div>
-</div>
 
-<div class="divider"></div>
+  <div class="divider"></div>
 
-<h3>ÚLTIMA ATUALIZAÇÃO</h3>
+  <h3>HISTÓRICO DE SIMULAÇÕES</h3>
+  <div id="signalHistory">
+    <p class="muted">Ainda não existem simulações.</p>
+  </div>
 
-<div class="multiplier" id="latestSignal">
-  A AGUARDAR...
-</div>
+  <p class="notice">
+    Valores gerados aleatoriamente para demonstração.
+    Não são previsões nem resultados reais do Aviator.
+  </p>
 
-<p class="muted" id="signalTime">
-O próximo ciclo será apresentado automaticamente.
-</p>
+  <button class="danger" id="logoutSimulator">
+    SAIR DA CONTA
+  </button>
 
-<p class="notice">
-Este painel organiza horários automaticamente.
-Não prevê resultados reais do Aviator nem garante ganhos.
-</p>
+</section>
 
-<button class="danger" id="logoutSimulator">
-SAIR DA CONTA
-</button>
 
 </section>
 
