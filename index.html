@@ -912,10 +912,16 @@ message("codeMessage","Código inválido ou já utilizado.");
 
 /* RELÓGIO E CICLO AUTOMÁTICO */
 let cycleMinutes = 5;
+let lastCycleStart = null;
 
 function updateCycleClock(){
 
-  const now = new Date();
+  const now = Date.now();
+  const duration = cycleMinutes * 60 * 1000;
+
+  const cycleStart = Math.floor(now / duration) * duration;
+  const nextCycle = cycleStart + duration;
+  const remaining = nextCycle - now;
 
   const clock = new Intl.DateTimeFormat("pt-PT", {
     timeZone:"Africa/Maputo",
@@ -923,12 +929,9 @@ function updateCycleClock(){
     minute:"2-digit",
     second:"2-digit",
     hour12:false
-  }).format(now);
+  }).format(new Date(now));
 
   $("mozambiqueClock").textContent = clock;
-
-  const duration = cycleMinutes * 60 * 1000;
-  const remaining = duration - (Date.now() % duration);
 
   const totalSeconds = Math.ceil(remaining / 1000);
   const minutes = Math.floor(totalSeconds / 60);
@@ -939,11 +942,30 @@ function updateCycleClock(){
     String(seconds).padStart(2,"0");
 
   $("cycleStatus").textContent =
-    "Ciclo automático de " + cycleMinutes + " minutos";
+    "Próximo ciclo em " + cycleMinutes + " minuto(s)";
+
+  if(lastCycleStart !== cycleStart){
+
+    lastCycleStart = cycleStart;
+
+    const time = new Intl.DateTimeFormat("pt-PT", {
+      timeZone:"Africa/Maputo",
+      hour:"2-digit",
+      minute:"2-digit",
+      second:"2-digit",
+      hour12:false
+    }).format(new Date(cycleStart));
+
+    $("latestSignal").textContent = "CICLO INICIADO";
+
+    $("signalTime").textContent =
+      "Atualização do horário: " + time;
+  }
 }
 
 $("fiveMinBtn").onclick = () => {
   cycleMinutes = 5;
+  lastCycleStart = null;
 
   $("fiveMinBtn").classList.add("active");
   $("oneMinBtn").classList.remove("active");
@@ -953,6 +975,7 @@ $("fiveMinBtn").onclick = () => {
 
 $("oneMinBtn").onclick = () => {
   cycleMinutes = 1;
+  lastCycleStart = null;
 
   $("oneMinBtn").classList.add("active");
   $("fiveMinBtn").classList.remove("active");
@@ -962,22 +985,6 @@ $("oneMinBtn").onclick = () => {
 
 updateCycleClock();
 setInterval(updateCycleClock, 250);
-
-/* SIMULADOR ALEATÓRIO */
-$("generateBtn").onclick = () => {
-const result = (1 + Math.random()*9).toFixed(2)+"x";
-$("result").textContent = result;
-
-const pill = document.createElement("span");
-pill.className = "pill";
-pill.textContent = result;
-
-$("history").prepend(pill);
-
-while($("history").children.length > 10){
-$("history").lastChild.remove();
-}
-};
 
 /* ATUALIZAR ESTADO */
 $("checkStatus").onclick = async () => {
