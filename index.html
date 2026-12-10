@@ -915,62 +915,72 @@ message("codeMessage","Código inválido ou já utilizado.");
 }
 };
 
-/* RELÓGIO E CICLO AUTOMÁTICO */
+
+/* SIMULADOR AUTOMÁTICO DE DEMONSTRAÇÃO */
+
 let cycleMinutes = 5;
-let lastCycleStart = null;
+let nextSignalAt = Date.now() + 5 * 60 * 1000;
 
-function updateCycleClock(){
+function formatMaputoTime(date) {
+  return new Intl.DateTimeFormat("pt-PT", {
+    timeZone: "Africa/Maputo",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false
+  }).format(date);
+}
 
+function generateDemoSignal() {
+  const value = (1.10 + Math.random() * 8.90).toFixed(2);
+  const now = new Date();
+  const time = formatMaputoTime(now);
+
+  $("latestSignal").textContent = value + "x";
+  $("signalTime").textContent =
+    "Simulação gerada às " + time;
+
+  const history = $("signalHistory");
+
+  const item = document.createElement("span");
+  item.className = "pill";
+  item.textContent = time + " · " + value + "x";
+
+  history.prepend(item);
+
+  while (history.children.length > 20) {
+    history.removeChild(history.lastElementChild);
+  }
+}
+
+function updateCycleClock() {
   const now = Date.now();
-  const duration = cycleMinutes * 60 * 1000;
 
-  const cycleStart = Math.floor(now / duration) * duration;
-  const nextCycle = cycleStart + duration;
-  const remaining = nextCycle - now;
+  $("mozambiqueClock").textContent =
+    formatMaputoTime(new Date(now));
 
-  const clock = new Intl.DateTimeFormat("pt-PT", {
-    timeZone:"Africa/Maputo",
-    hour:"2-digit",
-    minute:"2-digit",
-    second:"2-digit",
-    hour12:false
-  }).format(new Date(now));
+  if (now >= nextSignalAt) {
+    generateDemoSignal();
+    nextSignalAt = now + cycleMinutes * 60 * 1000;
+  }
 
-  $("mozambiqueClock").textContent = clock;
-
+  const remaining = Math.max(0, nextSignalAt - now);
   const totalSeconds = Math.ceil(remaining / 1000);
+
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = totalSeconds % 60;
 
   $("cycleCountdown").textContent =
-    String(minutes).padStart(2,"0") + ":" +
-    String(seconds).padStart(2,"0");
+    String(minutes).padStart(2, "0") + ":" +
+    String(seconds).padStart(2, "0");
 
-  $("cycleStatus").textContent =
-    "Próximo ciclo em " + cycleMinutes + " minuto(s)";
-
-  if(lastCycleStart !== cycleStart){
-
-    lastCycleStart = cycleStart;
-
-    const time = new Intl.DateTimeFormat("pt-PT", {
-      timeZone:"Africa/Maputo",
-      hour:"2-digit",
-      minute:"2-digit",
-      second:"2-digit",
-      hour12:false
-    }).format(new Date(cycleStart));
-
-    $("latestSignal").textContent = "CICLO INICIADO";
-
-    $("signalTime").textContent =
-      "Atualização do horário: " + time;
-  }
+  $("nextSignal").textContent =
+    formatMaputoTime(new Date(nextSignalAt));
 }
 
 $("fiveMinBtn").onclick = () => {
   cycleMinutes = 5;
-  lastCycleStart = null;
+  nextSignalAt = Date.now() + 5 * 60 * 1000;
 
   $("fiveMinBtn").classList.add("active");
   $("oneMinBtn").classList.remove("active");
@@ -980,7 +990,7 @@ $("fiveMinBtn").onclick = () => {
 
 $("oneMinBtn").onclick = () => {
   cycleMinutes = 1;
-  lastCycleStart = null;
+  nextSignalAt = Date.now() + 60 * 1000;
 
   $("oneMinBtn").classList.add("active");
   $("fiveMinBtn").classList.remove("active");
@@ -988,8 +998,13 @@ $("oneMinBtn").onclick = () => {
   updateCycleClock();
 };
 
+// Primeira simulação
+generateDemoSignal();
 updateCycleClock();
+
 setInterval(updateCycleClock, 250);
+
+/* FIM DO SIMULADOR */
 
 /* ATUALIZAR ESTADO */
 $("checkStatus").onclick = async () => {
