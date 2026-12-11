@@ -950,11 +950,7 @@ message("codeMessage","Código inválido ou já utilizado.");
 }
 };
 
-
-/* SIMULADOR AUTOMÁTICO DE DEMONSTRAÇÃO */
-
-let cycleMinutes = 5;
-let nextSignalAt = Date.now() + 5 * 60 * 1000;
+/* SIMULADOR MANUAL DE DEMONSTRAÇÃO */
 
 function formatMaputoTime(date) {
   return new Intl.DateTimeFormat("pt-PT", {
@@ -967,89 +963,55 @@ function formatMaputoTime(date) {
 }
 
 async function generateDemoSignal() {
+  if (!currentUser || !currentUser.id) {
+    alert("Inicia sessão para gerar uma simulação.");
+    return;
+  }
+
+  const button = $("generateSignalBtn");
+  button.disabled = true;
+  button.textContent = "A GERAR...";
+
   const value = Number((1.10 + Math.random() * 8.90).toFixed(2));
-  const now = new Date();
-  const time = formatMaputoTime(now);
 
-  $("latestSignal").textContent = value.toFixed(2) + "x";
+  const { data, error } = await db
+    .from("demo_signal_history")
+    .insert({
+      user_id: currentUser.id,
+      multiplier: value
+    })
+    .select("multiplier, created_at")
+    .single();
+
+  if (error) {
+    alert("Erro ao guardar: " + error.message);
+    button.disabled = false;
+    button.textContent = "GERAR PRÓXIMO SINAL";
+    return;
+  }
+
+  $("latestSignal").textContent =
+    Number(data.multiplier).toFixed(2) + "x";
+
   $("signalTime").textContent =
-    "Simulação gerada às " + time;
+    "Simulação gerada às " +
+    formatMaputoTime(new Date(data.created_at));
 
-  const history = $("signalHistory");
+  await loadDemoSignalHistory();
 
-  const item = document.createElement("span");
-  item.className = "pill";
-  item.textContent = time + " · " + value.toFixed(2) + "x";
-
-  history.prepend(item);
-
-  while (history.children.length > 20) {
-    history.removeChild(history.lastElementChild);
-  }
-
-  if (currentUser && currentUser.id) {
-    const { error } = await db
-      .from("demo_signal_history")
-      .insert({
-        user_id: currentUser.id,
-        multiplier: value
-      });
-
-    if (error) {
-      console.error("Erro ao guardar histórico:", error.message);
-    }
-  }
+  button.disabled = false;
+  button.textContent = "GERAR PRÓXIMO SINAL";
 }
-function updateCycleClock() {
-  const now = Date.now();
 
+$("generateSignalBtn").onclick = generateDemoSignal;
+
+function updateClock() {
   $("mozambiqueClock").textContent =
-    formatMaputoTime(new Date(now));
-
-  if (now >= nextSignalAt) {
-    generateDemoSignal();
-    nextSignalAt = now + cycleMinutes * 60 * 1000;
-  }
-
-  const remaining = Math.max(0, nextSignalAt - now);
-  const totalSeconds = Math.ceil(remaining / 1000);
-
-  const minutes = Math.floor(totalSeconds / 60);
-  const seconds = totalSeconds % 60;
-
-  $("cycleCountdown").textContent =
-    String(minutes).padStart(2, "0") + ":" +
-    String(seconds).padStart(2, "0");
-
-  $("nextSignal").textContent =
-    formatMaputoTime(new Date(nextSignalAt));
+    formatMaputoTime(new Date());
 }
 
-$("fiveMinBtn").onclick = () => {
-  cycleMinutes = 5;
-  nextSignalAt = Date.now() + 5 * 60 * 1000;
-
-  $("fiveMinBtn").classList.add("active");
-  $("oneMinBtn").classList.remove("active");
-
-  updateCycleClock();
-};
-
-$("oneMinBtn").onclick = () => {
-  cycleMinutes = 1;
-  nextSignalAt = Date.now() + 60 * 1000;
-
-  $("oneMinBtn").classList.add("active");
-  $("fiveMinBtn").classList.remove("active");
-
-  updateCycleClock();
-};
-
-// Primeira simulação
-generateDemoSignal();
-updateCycleClock();
-
-setInterval(updateCycleClock, 250);
+updateClock();
+setInterval(updateClock, 1000);
 
 /* FIM DO SIMULADOR */
 
