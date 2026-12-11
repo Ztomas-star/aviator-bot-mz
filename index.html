@@ -854,6 +854,7 @@ return;
 if(data.status === "approved" && data.proof_status === "approved"){
   showPanel("simulatorPanel");
   await loadDemoSignalHistory();
+  startAutomaticSimulator();
   return;
 }
 
@@ -956,7 +957,8 @@ message("codeMessage","Código inválido ou já utilizado.");
 };
 
 
-/* SIMULADOR MANUAL DE DEMONSTRAÇÃO */
+
+/* SIMULADOR AUTOMÁTICO DE DEMONSTRAÇÃO */
 
 function formatMaputoTime(date) {
   return new Intl.DateTimeFormat("pt-PT", {
@@ -968,48 +970,15 @@ function formatMaputoTime(date) {
   }).format(date);
 }
 
+let automaticTimer = null;
 let countdownInterval = null;
+let automaticRunning = false;
 
-async function generateDemoSignal() {
+async function saveAutomaticDemoSignal() {
   if (!currentUser || !currentUser.id) {
-    alert("Inicia sessão para gerar uma simulação.");
+    stopAutomaticSimulator();
     return;
   }
-
-  const button = $("generateSignalBtn");
-  const countdown = $("nextDemoCountdown");
-  const nextTime = $("nextDemoTime");
-
-  if (countdownInterval) return;
-
-  button.disabled = true;
-  button.textContent = "A AGUARDAR...";
-
-  const targetTime = Date.now() + 20000;
-
-  nextTime.textContent =
-    "Prevista para às " +
-    formatMaputoTime(new Date(targetTime));
-
-  countdownInterval = setInterval(() => {
-    const remaining = Math.max(0, targetTime - Date.now());
-    const seconds = Math.ceil(remaining / 1000);
-
-    countdown.textContent =
-      "00:" + String(seconds).padStart(2, "0");
-
-    if (remaining <= 0) {
-      clearInterval(countdownInterval);
-      countdownInterval = null;
-      saveDemoSignal();
-    }
-  }, 250);
-}
-
-async function saveDemoSignal() {
-  const button = $("generateSignalBtn");
-
-  button.textContent = "A GERAR...";
 
   try {
     const value = Number(
@@ -1034,21 +1003,80 @@ async function saveDemoSignal() {
       "Simulação gerada às " +
       formatMaputoTime(new Date(data.created_at));
 
-    $("nextDemoCountdown").textContent = "00:00";
-    $("nextDemoTime").textContent = "Simulação concluída!";
-
     await loadDemoSignalHistory();
 
   } catch (error) {
-    alert("Erro ao guardar simulação: " + error.message);
-    $("nextDemoTime").textContent = "Não foi possível guardar.";
-  } finally {
-    button.disabled = false;
-    button.textContent = "GERAR PRÓXIMO SINAL";
+    console.error("Erro na simulação automática:", error);
+    $("nextDemoTime").textContent =
+      "Erro ao guardar. A tentar novamente no próximo ciclo.";
   }
 }
 
-$("generateSignalBtn").onclick = generateDemoSignal;
+function startAutomaticSimulator() {
+  if (automaticRunning || !currentUser || !currentUser.id) {
+    return;
+  }
+
+  automaticRunning = true;
+
+  const countdown = $("nextDemoCountdown");
+  const nextTime = $("nextDemoTime");
+
+  async function runCycle() {
+    if (!automaticRunning) return;
+
+    const targetTime = Date.now() + 20000;
+
+    nextTime.textContent =
+      "Próxima simulação às " +
+      formatMaputoTime(new Date(targetTime));
+
+    if (countdownInterval) {
+      clearInterval(countdownInterval);
+    }
+
+    countdownInterval = setInterval(() => {
+      const remaining = Math.max(0, targetTime - Date.now());
+      const seconds = Math.ceil(remaining / 1000);
+
+      countdown.textContent =
+        "00:" + String(seconds).padStart(2, "0");
+    }, 250);
+
+    await new Promise(resolve => {
+      automaticTimer = setTimeout(resolve, 20000);
+    });
+
+    if (!automaticRunning) return;
+
+    clearInterval(countdownInterval);
+    countdownInterval = null;
+
+    countdown.textContent = "00:00";
+
+    await saveAutomaticDemoSignal();
+
+    if (automaticRunning) {
+      runCycle();
+    }
+  }
+
+  runCycle();
+}
+
+function stopAutomaticSimulator() {
+  automaticRunning = false;
+
+  if (automaticTimer) {
+    clearTimeout(automaticTimer);
+    automaticTimer = null;
+  }
+
+  if (countdownInterval) {
+    clearInterval(countdownInterval);
+    countdownInterval = null;
+  }
+}
 
 function updateClock() {
   $("mozambiqueClock").textContent =
@@ -1058,7 +1086,7 @@ function updateClock() {
 updateClock();
 setInterval(updateClock, 1000);
 
-/* FIM DO SIMULADOR */
+/* FIM DO SIMULADOR AUTOMÁTICO */
 
 /* ATUALIZAR ESTADO */
 $("checkStatus").onclick = async () => {
