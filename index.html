@@ -408,46 +408,33 @@ VALIDAR CÓDIGO
 <section class="panel hidden" id="simulatorPanel">
 
   <div class="timer-box">
-    <div class="timer-label">HORA DE MOÇAMBIQUE</div>
-    <div class="timer-clock" id="mozambiqueClock">00:00:00</div>
+  <div class="timer-label">HORA DE MOÇAMBIQUE</div>
+  <div class="timer-clock" id="mozambiqueClock">00:00:00</div>
+</div>
 
-    <div class="divider"></div>
+<div class="divider"></div>
 
-    <div class="timer-label">PRÓXIMA ATUALIZAÇÃO</div>
-    <div class="timer-count" id="cycleCountdown">05:00</div>
+<div class="signal-card">
+  <div class="timer-label">ÚLTIMA SIMULAÇÃO</div>
+  <div class="multiplier" id="latestSignal">A AGUARDAR...</div>
+  <p class="muted" id="signalTime">A aguardar simulação...</p>
+</div>
 
-    <div class="timer-options">
-      <button type="button" class="active" id="fiveMinBtn">5 MIN</button>
-      <button type="button" id="oneMinBtn">1 MIN</button>
-    </div>
-  </div>
+<button type="button" class="primary" id="generateSignalBtn">
+  GERAR PRÓXIMO SINAL
+</button>
 
-  <div class="divider"></div>
+<div class="divider"></div>
 
-  <div class="signal-card">
-    <div class="timer-label">ÚLTIMO SINAL DEMONSTRATIVO</div>
-    <div class="multiplier" id="latestSignal">A AGUARDAR...</div>
-    <p class="muted" id="signalTime">A aguardar atualização...</p>
-  </div>
+<h3>HISTÓRICO RECENTE</h3>
+<div id="signalHistory">
+  <p class="muted">Ainda não existem simulações.</p>
+</div>
 
-  <div class="signal-card">
-    <div class="timer-label">PRÓXIMO SINAL</div>
-    <div class="timer-count" id="nextSignal">A AGUARDAR</div>
-    <p class="muted">Horário previsto da próxima simulação</p>
-  </div>
-
-  <div class="divider"></div>
-
-  <h3>HISTÓRICO DE SIMULAÇÕES</h3>
-  <div id="signalHistory">
-    <p class="muted">Ainda não existem simulações.</p>
-  </div>
-
-  <p class="notice">
-    Valores gerados aleatoriamente para demonstração.
-    Não são previsões nem resultados reais do Aviator.
-  </p>
-
+<p class="notice">
+  Simulações aleatórias para demonstração.
+  Não são previsões nem resultados reais do Aviator.
+</p>
   <button class="danger" id="logoutSimulator">
     SAIR DA CONTA
   </button>
