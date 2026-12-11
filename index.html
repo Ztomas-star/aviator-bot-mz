@@ -955,6 +955,7 @@ message("codeMessage","Código inválido ou já utilizado.");
 }
 };
 
+
 /* SIMULADOR MANUAL DE DEMONSTRAÇÃO */
 
 function formatMaputoTime(date) {
@@ -967,6 +968,8 @@ function formatMaputoTime(date) {
   }).format(date);
 }
 
+let countdownInterval = null;
+
 async function generateDemoSignal() {
   if (!currentUser || !currentUser.id) {
     alert("Inicia sessão para gerar uma simulação.");
@@ -974,38 +977,75 @@ async function generateDemoSignal() {
   }
 
   const button = $("generateSignalBtn");
+  const countdown = $("nextDemoCountdown");
+  const nextTime = $("nextDemoTime");
+
+  if (countdownInterval) return;
+
   button.disabled = true;
+  button.textContent = "A AGUARDAR...";
+
+  const targetTime = Date.now() + 20000;
+
+  nextTime.textContent =
+    "Prevista para às " +
+    formatMaputoTime(new Date(targetTime));
+
+  countdownInterval = setInterval(() => {
+    const remaining = Math.max(0, targetTime - Date.now());
+    const seconds = Math.ceil(remaining / 1000);
+
+    countdown.textContent =
+      "00:" + String(seconds).padStart(2, "0");
+
+    if (remaining <= 0) {
+      clearInterval(countdownInterval);
+      countdownInterval = null;
+      saveDemoSignal();
+    }
+  }, 250);
+}
+
+async function saveDemoSignal() {
+  const button = $("generateSignalBtn");
+
   button.textContent = "A GERAR...";
 
-  const value = Number((1.10 + Math.random() * 8.90).toFixed(2));
+  try {
+    const value = Number(
+      (1.10 + Math.random() * 8.90).toFixed(2)
+    );
 
-  const { data, error } = await db
-    .from("demo_signal_history")
-    .insert({
-      user_id: currentUser.id,
-      multiplier: value
-    })
-    .select("multiplier, created_at")
-    .single();
+    const { data, error } = await db
+      .from("demo_signal_history")
+      .insert({
+        user_id: currentUser.id,
+        multiplier: value
+      })
+      .select("multiplier, created_at")
+      .single();
 
-  if (error) {
-    alert("Erro ao guardar: " + error.message);
+    if (error) throw error;
+
+    $("latestSignal").textContent =
+      Number(data.multiplier).toFixed(2) + "x";
+
+    $("signalTime").textContent =
+      "Simulação gerada às " +
+      formatMaputoTime(new Date(data.created_at));
+
+    $("nextDemoCountdown").textContent = "00:00";
+    $("nextDemoTime").textContent = "Simulação concluída!";
+
+    await loadDemoSignalHistory();
+
+  } catch (error) {
+    alert("Erro ao guardar simulação: " + error.message);
+    $("nextDemoTime").textContent = "Não foi possível guardar.";
+  } finally {
     button.disabled = false;
     button.textContent = "GERAR PRÓXIMO SINAL";
-    return;
   }
-
-  $("latestSignal").textContent =
-    Number(data.multiplier).toFixed(2) + "x";
-
-  $("signalTime").textContent =
-    "Simulação gerada às " +
-    formatMaputoTime(new Date(data.created_at));
-
-  await loadDemoSignalHistory();
-
-  button.disabled = false;
-  button.textContent = "GERAR PRÓXIMO SINAL";
 }
 
 $("generateSignalBtn").onclick = generateDemoSignal;
